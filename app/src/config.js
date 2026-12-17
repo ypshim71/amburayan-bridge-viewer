@@ -36,9 +36,25 @@ export const STORIES = [
 // 위치도 > Cesium 3D: ion용 GLB를 앱에서 직접 읽어 ion과 같은 배치값으로 놓는다(모델을 다시 만들면 새로고침만으로 반영).
 // GLB: 원점 = 교량 중앙(X 267.5), 방위 154° 반영(rotY(90−154°)). 높이는 타원체고(EGM96 N 반영).
 // 토큰: app/.env.local 의 VITE_CESIUM_ION_TOKEN(읽기 전용). 빌드 결과에 들어가므로 쓰기 권한 토큰 금지.
+// 탭 공통 사실값. 3D 사이드바·일반도·위치도가 모두 여기서 읽는다(값을 고칠 때는 CLAUDE.md도 함께).
+export const FACTS = {
+  site: 'Tagudin, Ilocos Sur ↔ Sudipen, La Union (Region I)',
+  center: { lat: 16.912144535, lon: 120.4627941274 }, // 신설교 중심(X 267.5) = ion 배치값
+  bearing: 152.3, // A→B 방위(°)
+  endA: 'Tagudin (북쪽)',
+  endB: 'Sudipen, La Union (남쪽)',
+  spacing: 18.37, // 신설교–구교 중심 간격(m), 구교가 하류(+Z)
+  spacingBasis: '위성 영상 맞춤 가정, 도면 근거 없음',
+  widthNew: 12.15,
+  widthOld: 9.7,
+  datumShift: 9.46, // 도면 표고 − DEM 평균(m)
+  directionNote: "도면의 'TO MANILA / TO VIGAN' 표기는 오기로 판단, 설계사 확인 필요",
+};
+FACTS.gap = +(FACTS.spacing - FACTS.widthNew / 2 - FACTS.widthOld / 2).toFixed(3);
+
 export const CESIUM = {
-  lon: 120.4627941274,
-  lat: 16.912144535,
+  lon: FACTS.center.lon,
+  lat: FACTS.center.lat,
   height: 39.40,
   heightBM: 29.94, // 도면 표고 − DEM 평균차 9.46 m 보정(검토용)
   heading: -1.7,

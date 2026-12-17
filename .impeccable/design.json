@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T00:00:00Z",
+  "title": "Design System: Amburayan Bridge Review",
+  "extensions": {
+    "colorMeta": {
+      "site-yellow": { "role": "primary", "displayName": "Site Yellow", "canonical": "#ffe600", "tonalRamp": ["#3d3700","#665c00","#998a00","#ccb800","#ffe600","#fff066","#fff599","#fffbd6"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "light-dark(#111,#eee)", "tonalRamp": ["#111111","#2a2a2a","#444444","#5e5e5e","#7a7a7a","#a0a0a0","#c8c8c8","#eeeeee"] },
+      "graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "light-dark(#555,#aaa)", "tonalRamp": ["#262626","#3a3a3a","#4d4d4d","#555555","#777777","#999999","#aaaaaa","#cccccc"] },
+      "trace": { "role": "neutral", "displayName": "Trace", "canonical": "light-dark(#d8d8d4,#2b2b29)", "tonalRamp": ["#1f1f1d","#2b2b29","#4a4a47","#7a7a76","#a8a8a4","#c4c4c0","#d8d8d4","#eeeeeb"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "light-dark(#fff,#1a1a19)", "tonalRamp": ["#1a1a19","#333331","#4d4d4b","#737371","#9a9a98","#c2c2c0","#e6e6e4","#ffffff"] }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Title", "purpose": "Sidebar section headings and details summaries." },
+      "body": { "displayName": "Body", "purpose": "Base text and checkbox labels." },
+      "label": { "displayName": "Label", "purpose": "Buttons, definition lists, pick panel." },
+      "data": { "displayName": "Data", "purpose": "Station/elevation tables with tabular numerals." },
+      "note": { "displayName": "Note", "purpose": "Provenance notes, attributions, status." }
+    },
+    "shadows": [
+      { "name": "float-over-map", "value": "0 1px 4px #0004", "purpose": "Only for panels floating over live Cesium imagery." }
+    ],
+    "motion": [],
+    "breakpoints": [
+      { "name": "stack", "value": "800px" },
+      { "name": "cesium-panel", "value": "700px" }
+    ]
+  },
+  "components": [
+    { "name": "Button", "kind": "button", "refersTo": "button", "description": "Square drafting button for views and actions.",
+      "html": "<button class=\"ds-btn\">교대 A1</button>",
+      "css": ".ds-btn{font:14px system-ui,'Noto Sans KR',sans-serif;min-height:40px;padding:0 14px;border:1px solid #111;background:#fff;color:#111;border-radius:0;cursor:pointer}.ds-btn:hover{box-shadow:inset 0 0 0 1px #111}.ds-btn:focus-visible{outline:3px solid #111;outline-offset:2px}" },
+    { "name": "Top tabs", "kind": "nav", "refersTo": "tab-top", "description": "First-level navigation with ink underline.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"on\">3D 모델</button><button>도면</button><button>위치도</button></nav>",
+      "css": ".ds-tabs{display:flex;gap:2px;border-bottom:1px solid #d8d8d4;font-family:system-ui,'Noto Sans KR',sans-serif}.ds-tabs button{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;min-height:44px;padding:0 14px;font-size:15px;color:#555;cursor:pointer}.ds-tabs button:hover{color:#111}.ds-tabs button.on{color:#111;font-weight:700;border-bottom-color:#111}.ds-tabs button:focus-visible{outline:3px solid #111;outline-offset:2px}" },
+    { "name": "Sub switch", "kind": "chip", "refersTo": "pill-sub", "description": "Second-level pill switch.",
+      "html": "<div class=\"ds-sub\"><button class=\"on\">일반도</button><button>제공받은 도면</button></div>",
+      "css": ".ds-sub{display:flex;gap:6px;font-family:system-ui,'Noto Sans KR',sans-serif}.ds-sub button{min-height:36px;padding:0 14px;border:1px solid #d8d8d4;border-radius:18px;background:#fff;color:#555;font-size:14px;cursor:pointer}.ds-sub button.on{background:#111;color:#fff;border-color:#111;font-weight:600}.ds-sub button:focus-visible{outline:3px solid #111;outline-offset:2px}" },
+    { "name": "Layer checkbox", "kind": "input", "refersTo": "checkbox", "description": "Member group toggle with colour swatch.",
+      "html": "<label class=\"ds-chk\"><input type=\"checkbox\" checked><span class=\"ds-sw\"></span>교각</label>",
+      "css": ".ds-chk{display:flex;align-items:center;gap:10px;min-height:40px;font:15px system-ui,'Noto Sans KR',sans-serif;color:#111}.ds-chk input{width:20px;height:20px;accent-color:#111}.ds-sw{width:14px;height:14px;background:#9aa3ab;box-shadow:inset 0 0 0 1px #555}" },
+    { "name": "Member pick panel", "kind": "custom", "refersTo": "pick-panel", "description": "Selected member properties with Site Yellow marker.",
+      "html": "<div class=\"ds-pick\"><b>P5 교각</b><br>측점 0+734.700 · 상단 EL 31.42 · 근거: 일반도</div>",
+      "css": ".ds-pick{background:#fff;color:#111;padding:10px 44px 10px 14px;font:14px/1.55 system-ui,'Noto Sans KR',sans-serif;border-left:4px solid #ffe600;max-width:420px;font-variant-numeric:tabular-nums}" },
+    { "name": "Story card", "kind": "card", "refersTo": "story", "description": "Cesium story link card.",
+      "html": "<a class=\"ds-story\" href=\"#\"><b>전경</b><span>신·구교 함께</span></a>",
+      "css": ".ds-story{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid #111;color:#111;text-decoration:none;font:13px/1.35 system-ui,'Noto Sans KR',sans-serif;min-height:64px}.ds-story span{color:#555;font-size:12px}.ds-story:hover{box-shadow:inset 0 0 0 2px #111}.ds-story:focus-visible{outline:3px solid #111;outline-offset:2px}" }
+  ],
+  "narrative": {
+    "northStar": "The Drafting Table",
+    "overview": "The app is a desk where an engineer lays the DPWH drawing, the 3D model and the site side by side and checks one against the other. The interface behaves like drafting equipment: white paper, black ink lines, square corners, numbers set in tabular figures, and one marker colour used sparingly. The model and the drawings are the subject; the chrome around them is thin, quiet and precise.",
+    "keyCharacteristics": ["White paper, black ink, square corners, 1 px rules.","One marker colour (Site Yellow) for selection and focus, never as a fill for large areas.","Tabular numerals for every station, elevation and residual.","Thin chrome; the 3D view or drawing takes all remaining space."],
+    "rules": [
+      { "name": "The Highlighter Rule", "body": "Site Yellow marks the current selection or focus and nothing else. If two things on a screen are yellow, one of them is wrong.", "section": "colors" },
+      { "name": "The Paired Neutral Rule", "body": "Every neutral is declared with light-dark(); a colour without a dark pair is a bug (the checkbox accent #111 is one today).", "section": "colors" },
+      { "name": "The Tabular Figures Rule", "body": "Any number a reviewer compares (station, elevation, residual, offset) uses tabular numerals so columns line up.", "section": "typography" },
+      { "name": "The Paper-on-Table Rule", "body": "Panels are paper laid flat on the table. Only something floating over a live map may cast a shadow.", "section": "elevation" }
+    ],
+    "dos": ["Do keep the app shell's palette (Paper, Ink, Graphite, Trace, Site Yellow) and system-ui font as the authority for every tab.","Do use tabular numerals and right-aligned numeric columns for stations and elevations.","Do keep controls at 40 px minimum (34 px only in the compact top row) with the 3 px focus outline.","Do state datum, source and estimate status in a Note-size line next to the thing it qualifies, and keep the Sentinel attribution visible."],
+    "donts": ["Don't introduce new accent colours or fonts. The tabs imported from the artifact (app/src/tabs/tabs.css: grey #e9eaec page, Geist, accent #ff4f00, 8–10 px radii) are a legacy system to converge onto this one, not a second reference.","Don't signal an active state by changing font size; use weight plus underline or fill.","Don't use Site Yellow as a fill, a text colour or a decorative stripe.","Don't add shadows to panels that sit on the page rather than over live imagery.","Don't use Google map imagery as a texture or decoration."]
+  }
+}

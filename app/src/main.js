@@ -1,4 +1,4 @@
-import { ASSETS, GROUPS, VIEWS, STORIES, STORY } from './config.js';
+import { ASSETS, GROUPS, VIEWS, STORIES, STORY, FACTS } from './config.js';
 import { createViewer } from './viewer.js';
 import { loadBridge, loadOldBridge, loadTerrain } from './layers.js';
 import { collect, apply, download } from './project.js';
@@ -6,6 +6,19 @@ import { setupNav } from './nav.js';
 import './style.css';
 
 const $ = (i) => document.getElementById(i);
+
+// 제원·위치: config.js FACTS(탭 공통)에서 채움
+{
+  const f = FACTS, row = (t, d, mm) => `<dt>${t}</dt><dd>${d}${mm ? `<span class="mm">⚠ ${mm}</span>` : ''}</dd>`;
+  $('facts').innerHTML = [
+    row('위치', f.site),
+    row('중심', `${f.center.lat}N, ${f.center.lon}E`),
+    row('교축 방위', `A→B 약 ${f.bearing}° (ion Heading −1.7°)`),
+    row('방향', `A ${f.endA} / B ${f.endB}`, f.directionNote),
+    row('구교 간격', `중심간 ${f.spacing} m · 순간격 ${f.gap} m (구교가 하류)`, f.spacingBasis),
+    row('표고 기준', `도면 표고 (지형 DEM +${f.datumShift} m 이동)`, '도면 BM 미확인'),
+  ].join('');
+}
 
 $('groups').innerHTML = GROUPS.map(
   (g) => `<label><input type="checkbox" id="g-${g.k}" checked><span class="sw" style="background:${g.c}"></span>${g.n}</label>`

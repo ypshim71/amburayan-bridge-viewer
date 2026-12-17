@@ -159,3 +159,4 @@
 }
 @media(prefers-reduced-motion:reduce){.tp-root *{transition:none!important}
 }
+.tp-root .mm{display:block;font-size:12px;color:var(--sub)}
