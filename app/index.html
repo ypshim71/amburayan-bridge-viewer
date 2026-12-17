@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>암부라얀교 외형 3D 모델</title>
+
+</head>
+<body>
+<nav class="topnav" aria-label="보기 전환">
+ <div class="navrow">
+  <div class="modetab" role="tablist">
+    <button type="button" role="tab" aria-selected="true" class="on" data-m="m3d">3D 모델</button>
+    <button type="button" role="tab" aria-selected="false" data-m="mgd" data-g="mgd,mdwg">도면</button>
+    <button type="button" role="tab" aria-selected="false" data-m="mloc" data-g="mloc,mces">위치도</button>
+    <button type="button" role="tab" aria-selected="false" data-m="miss">핵심 쟁점사항</button>
+    <button type="button" role="tab" aria-selected="false" data-m="mtpf" data-g="mtpf,mtor">TPF 4</button>
+  </div>
+  <!-- 프로젝트 파일: 3D 화면 상태만 저장(project.js). 모든 탭에서 보이고, 열면 3D 탭으로 전환 -->
+  <div class="proj">
+    <p id="p-msg" role="status"></p>
+    <button type="button" id="p-open" title="저장한 3D 화면 상태(레이어·지형·카메라)를 불러옵니다">프로젝트 열기</button>
+    <button type="button" id="p-save" title="3D 화면 상태(레이어·지형·카메라)를 JSON 파일로 저장합니다">프로젝트 저장</button>
+    <input type="file" id="p-file" accept=".json,application/json" hidden>
+  </div>
+ </div>
+  <div class="subsw" id="subsw" role="tablist" aria-label="하위 보기" hidden></div>
+</nav>
+<main id="m3d">
+  <div id="view"><div id="load">모델 불러오는 중…</div><div id="pick"></div><div class="vhint" aria-hidden="true">끌어서 회전 · 휠 확대 · 부재 클릭 시 속성</div></div>
+  <aside>
+    <h1 class="sr">암부라얀교 외형 모델 (DED 일반도 DPWH RO I, C.Y. 2025 기준)</h1>
+    <h2>시점</h2>
+    <div id="views"></div>
+    <h2>표시</h2>
+    <div id="groups"></div>
+    <label><input type="checkbox" id="g-old" checked><span class="sw" style="background:#7a3d2b"></span>구교 (2009, 사진 기반 추정)</label>
+    <label><input type="checkbox" id="g-light" checked><span class="sw" style="background:#d9dbe0"></span>구교 가로등</label>
+    <h2>지형</h2>
+    <label><input type="checkbox" id="t-on" checked><span class="sw" style="background:linear-gradient(90deg,#3f5a2c,#cfc6b4)"></span>지형면 (위성 영상 2026-04-29)</label>
+    <label><input type="checkbox" id="t-ct" checked>등고선 1 m (굵은 선 5 m)</label>
+    <label class="rng">투명도 <input type="range" id="t-op" min="0.1" max="1" step="0.05" value="0.85"></label>
+    <p id="t-info" class="note">지형 불러오는 중…</p>
+    <details>
+      <summary>지점별 기초 표고 vs 지형</summary>
+      <div class="scroll"><table id="t-tab"></table></div>
+    </details>
+    <details>
+      <summary>제원·위치</summary>
+      <dl>
+        <dt>구간</dt><dd>STA 0+467.200 ~ 1+002.200</dd>
+        <dt>경간</dt><dd>53.5 m × 10 = 535 m</dd>
+        <dt>상부</dt><dd>강 I형 거더 5주, X형 크로스프레임, 폭 12.15 m</dd>
+        <dt>하부</dt><dd>벽식 교각 9기, 역T형 교대 2기, 면진받침(TC-17)</dd>
+        <dt>축</dt><dd>X 측점, Y 표고, Z 교축 직각(+Z = 서남서·하류, 자전거도로·구교 쪽)</dd>
+        <dt>중심</dt><dd>16.912144535N, 120.4627941274E</dd>
+        <dt>높이</dt><dd>39.40 m (EGM96 N 반영)</dd>
+        <dt>교축 방위</dt><dd>A→B 약 152.3° (ion Heading −1.7°)</dd>
+        <dt>방향</dt><dd>A 북쪽 Tagudin / B 남쪽 Sudipen</dd>
+      </dl>
+    </details>
+  </aside>
+</main>
+<!-- 위치도 탭(mloc)을 처음 열 때 nav.js가 그 안으로 옮김 -->
+<section id="locstories" hidden>
+  <h2>Cesium ion 시점</h2>
+  <div id="stories" class="stories"></div>
+  <p id="story-note" class="note"></p>
+</section>
+<section id="mces" hidden aria-label="Cesium 3D"></section>
+<div id="tproot" class="tp-root" hidden><div class="band"><div class="wrap" id="tpwrap"></div></div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

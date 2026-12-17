@@ -1,0 +1,11 @@
+numpy
+scipy
+networkx
+shapely
+mapbox_earcut
+trimesh
+Pillow
+rasterio
+matplotlib
+geographiclib
+egm96

@@ -1,0 +1,1195 @@
+{
+ "profile_coeffs_a_b_c": [
+  -3.3773171942556584e-05,
+  0.01845289299440538,
+  36.776176396360285
+ ],
+ "crown_el_at": {
+  "467.200": 36.776,
+  "600.950": 38.64,
+  "734.700": 39.296,
+  "868.450": 38.743,
+  "1002.200": 36.982
+ },
+ "bearing_gaps": [
+  {
+   "x": 1.65,
+   "station": "468.850",
+   "seat_top_el": 34.316,
+   "girder_bottom_el": 34.447,
+   "gap_m": 0.131
+  },
+  {
+   "x": 53.5,
+   "station": "520.700",
+   "seat_top_el": 34.839,
+   "girder_bottom_el": 34.657,
+   "gap_m": -0.182
+  },
+  {
+   "x": 107.0,
+   "station": "574.200",
+   "seat_top_el": 35.365,
+   "girder_bottom_el": 35.355,
+   "gap_m": -0.01
+  },
+  {
+   "x": 160.5,
+   "station": "627.700",
+   "seat_top_el": 35.947,
+   "girder_bottom_el": 35.858,
+   "gap_m": -0.089
+  },
+  {
+   "x": 214.0,
+   "station": "681.200",
+   "seat_top_el": 36.051,
+   "girder_bottom_el": 36.169,
+   "gap_m": 0.118
+  },
+  {
+   "x": 267.5,
+   "station": "734.700",
+   "seat_top_el": 36.223,
+   "girder_bottom_el": 36.286,
+   "gap_m": 0.063
+  },
+  {
+   "x": 321.0,
+   "station": "788.200",
+   "seat_top_el": 36.093,
+   "girder_bottom_el": 36.21,
+   "gap_m": 0.117
+  },
+  {
+   "x": 374.5,
+   "station": "841.700",
+   "seat_top_el": 36.031,
+   "girder_bottom_el": 35.941,
+   "gap_m": -0.09
+  },
+  {
+   "x": 428.0,
+   "station": "895.200",
+   "seat_top_el": 35.486,
+   "girder_bottom_el": 35.478,
+   "gap_m": -0.008
+  },
+  {
+   "x": 481.5,
+   "station": "948.700",
+   "seat_top_el": 35.002,
+   "girder_bottom_el": 34.822,
+   "gap_m": -0.18
+  },
+  {
+   "x": 533.35,
+   "station": "1000.550",
+   "seat_top_el": 34.522,
+   "girder_bottom_el": 34.651,
+   "gap_m": 0.129
+  }
+ ],
+ "isolator_pedestal_m": {
+  "P1": [
+   -0.143,
+   -0.105,
+   -0.117,
+   -0.154,
+   -0.192
+  ],
+  "P2": [
+   0.028,
+   0.066,
+   0.055,
+   0.017,
+   -0.02
+  ],
+  "P3": [
+   -0.059,
+   -0.022,
+   -0.033,
+   -0.071,
+   -0.108,
+   -0.051,
+   -0.014,
+   -0.025,
+   -0.062,
+   -0.1
+  ],
+  "P4": [
+   0.157,
+   0.194,
+   0.183,
+   0.146,
+   0.108
+  ],
+  "P5": [
+   0.102,
+   0.14,
+   0.128,
+   0.091,
+   0.053
+  ],
+  "P6": [
+   0.156,
+   0.193,
+   0.182,
+   0.145,
+   0.107
+  ],
+  "P7": [
+   -0.053,
+   -0.016,
+   -0.027,
+   -0.064,
+   -0.102,
+   -0.061,
+   -0.023,
+   -0.034,
+   -0.072,
+   -0.109
+  ],
+  "P8": [
+   0.031,
+   0.068,
+   0.057,
+   0.019,
+   -0.018
+  ],
+  "P9": [
+   -0.141,
+   -0.104,
+   -0.115,
+   -0.153,
+   -0.19
+  ],
+  "A1": [
+   0.04,
+   0.077,
+   0.066,
+   0.029,
+   -0.009
+  ],
+  "A2": [
+   0.038,
+   0.076,
+   0.064,
+   0.027,
+   -0.011
+  ]
+ },
+ "objects": [
+  {
+   "name": "P1_Footing",
+   "type": "Footing",
+   "volume_m3": 400.0,
+   "station": 520.7,
+   "top_el": 23.953
+  },
+  {
+   "name": "P1_Piles",
+   "type": "BoredPile",
+   "volume_m3": 561.86,
+   "count": 6,
+   "dia_m": 2.0,
+   "length_m": 30.0
+  },
+  {
+   "name": "P1_Pier",
+   "type": "WallPier",
+   "volume_m3": 328.8,
+   "height_m": 10.5,
+   "top_el": 34.453,
+   "bearing": "CONT"
+  },
+  {
+   "name": "P1_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 0.28,
+   "count": 5,
+   "iso_type": "TC-17 type 1",
+   "height_mm": 321,
+   "note": "continuous pier"
+  },
+  {
+   "name": "P1_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 0.21,
+   "iso_type": "TC-17 type 1"
+  },
+  {
+   "name": "P1_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.15
+  },
+  {
+   "name": "P2_Footing",
+   "type": "Footing",
+   "volume_m3": 400.0,
+   "station": 574.2,
+   "top_el": 21.979
+  },
+  {
+   "name": "P2_Piles",
+   "type": "BoredPile",
+   "volume_m3": 561.86,
+   "count": 6,
+   "dia_m": 2.0,
+   "length_m": 30.0
+  },
+  {
+   "name": "P2_Pier",
+   "type": "WallPier",
+   "volume_m3": 407.08,
+   "height_m": 13.0,
+   "top_el": 34.979,
+   "bearing": "CONT"
+  },
+  {
+   "name": "P2_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 0.28,
+   "count": 5,
+   "iso_type": "TC-17 type 1",
+   "height_mm": 321,
+   "note": "continuous pier"
+  },
+  {
+   "name": "P2_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 0.21,
+   "iso_type": "TC-17 type 1"
+  },
+  {
+   "name": "P2_BearingPedestals",
+   "type": "BearingPedestal",
+   "volume_m3": 0.12,
+   "height_m": [
+    0.028,
+    0.066,
+    0.055,
+    0.017
+   ],
+   "basis": "residual between drawing seat and fitted girder bottom"
+  },
+  {
+   "name": "P2_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.15
+  },
+  {
+   "name": "P3_Footing",
+   "type": "Footing",
+   "volume_m3": 400.0,
+   "station": 627.7,
+   "top_el": 18.761
+  },
+  {
+   "name": "P3_Piles",
+   "type": "BoredPile",
+   "volume_m3": 561.86,
+   "count": 6,
+   "dia_m": 2.0,
+   "length_m": 30.0
+  },
+  {
+   "name": "P3_Pier",
+   "type": "WallPier",
+   "volume_m3": 526.07,
+   "height_m": 16.8,
+   "top_el": 35.561,
+   "bearing": "EXP"
+  },
+  {
+   "name": "P3_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 1.69,
+   "count": 10,
+   "iso_type": "TC-17 type 3",
+   "height_mm": 386,
+   "note": "expansion pier, L/R rows"
+  },
+  {
+   "name": "P3_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 1.73,
+   "iso_type": "TC-17 type 3"
+  },
+  {
+   "name": "P3_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.15
+  },
+  {
+   "name": "P4_Footing",
+   "type": "Footing",
+   "volume_m3": 400.0,
+   "station": 681.2,
+   "top_el": 19.165
+  },
+  {
+   "name": "P4_Piles",
+   "type": "BoredPile",
+   "volume_m3": 561.86,
+   "count": 6,
+   "dia_m": 2.0,
+   "length_m": 30.0
+  },
+  {
+   "name": "P4_Pier",
+   "type": "WallPier",
+   "volume_m3": 516.68,
+   "height_m": 16.5,
+   "top_el": 35.665,
+   "bearing": "CONT"
+  },
+  {
+   "name": "P4_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 0.28,
+   "count": 5,
+   "iso_type": "TC-17 type 1",
+   "height_mm": 321,
+   "note": "continuous pier"
+  },
+  {
+   "name": "P4_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 0.21,
+   "iso_type": "TC-17 type 1"
+  },
+  {
+   "name": "P4_BearingPedestals",
+   "type": "BearingPedestal",
+   "volume_m3": 0.58,
+   "height_m": [
+    0.157,
+    0.194,
+    0.183,
+    0.146,
+    0.108
+   ],
+   "basis": "residual between drawing seat and fitted girder bottom"
+  },
+  {
+   "name": "P4_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.15
+  },
+  {
+   "name": "P5_Footing",
+   "type": "Footing",
+   "volume_m3": 400.0,
+   "station": 734.7,
+   "top_el": 22.337
+  },
+  {
+   "name": "P5_Piles",
+   "type": "BoredPile",
+   "volume_m3": 561.86,
+   "count": 6,
+   "dia_m": 2.0,
+   "length_m": 30.0
+  },
+  {
+   "name": "P5_Pier",
+   "type": "WallPier",
+   "volume_m3": 422.74,
+   "height_m": 13.5,
+   "top_el": 35.837,
+   "bearing": "CONT"
+  },
+  {
+   "name": "P5_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 0.28,
+   "count": 5,
+   "iso_type": "TC-17 type 1",
+   "height_mm": 321,
+   "note": "continuous pier"
+  },
+  {
+   "name": "P5_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 0.21,
+   "iso_type": "TC-17 type 1"
+  },
+  {
+   "name": "P5_BearingPedestals",
+   "type": "BearingPedestal",
+   "volume_m3": 0.38,
+   "height_m": [
+    0.102,
+    0.14,
+    0.128,
+    0.091,
+    0.053
+   ],
+   "basis": "residual between drawing seat and fitted girder bottom"
+  },
+  {
+   "name": "P5_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.15
+  },
+  {
+   "name": "P6_Footing",
+   "type": "Footing",
+   "volume_m3": 400.0,
+   "station": 788.2,
+   "top_el": 24.707
+  },
+  {
+   "name": "P6_Piles",
+   "type": "BoredPile",
+   "volume_m3": 561.86,
+   "count": 6,
+   "dia_m": 2.0,
+   "length_m": 30.0
+  },
+  {
+   "name": "P6_Pier",
+   "type": "WallPier",
+   "volume_m3": 344.45,
+   "height_m": 11.0,
+   "top_el": 35.707,
+   "bearing": "CONT"
+  },
+  {
+   "name": "P6_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 0.28,
+   "count": 5,
+   "iso_type": "TC-17 type 1",
+   "height_mm": 321,
+   "note": "continuous pier"
+  },
+  {
+   "name": "P6_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 0.21,
+   "iso_type": "TC-17 type 1"
+  },
+  {
+   "name": "P6_BearingPedestals",
+   "type": "BearingPedestal",
+   "volume_m3": 0.58,
+   "height_m": [
+    0.156,
+    0.193,
+    0.182,
+    0.145,
+    0.107
+   ],
+   "basis": "residual between drawing seat and fitted girder bottom"
+  },
+  {
+   "name": "P6_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.15
+  },
+  {
+   "name": "P7_Footing",
+   "type": "Footing",
+   "volume_m3": 400.0,
+   "station": 841.7,
+   "top_el": 22.645
+  },
+  {
+   "name": "P7_Piles",
+   "type": "BoredPile",
+   "volume_m3": 561.86,
+   "count": 6,
+   "dia_m": 2.0,
+   "length_m": 30.0
+  },
+  {
+   "name": "P7_Pier",
+   "type": "WallPier",
+   "volume_m3": 407.08,
+   "height_m": 13.0,
+   "top_el": 35.645,
+   "bearing": "EXP"
+  },
+  {
+   "name": "P7_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 1.69,
+   "count": 10,
+   "iso_type": "TC-17 type 3",
+   "height_mm": 386,
+   "note": "expansion pier, L/R rows"
+  },
+  {
+   "name": "P7_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 1.73,
+   "iso_type": "TC-17 type 3"
+  },
+  {
+   "name": "P7_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.15
+  },
+  {
+   "name": "P8_Footing",
+   "type": "Footing",
+   "volume_m3": 400.0,
+   "station": 895.2,
+   "top_el": 18.3
+  },
+  {
+   "name": "P8_Piles",
+   "type": "BoredPile",
+   "volume_m3": 561.86,
+   "count": 6,
+   "dia_m": 2.0,
+   "length_m": 30.0
+  },
+  {
+   "name": "P8_Pier",
+   "type": "WallPier",
+   "volume_m3": 526.07,
+   "height_m": 16.8,
+   "top_el": 35.1,
+   "bearing": "CONT"
+  },
+  {
+   "name": "P8_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 0.28,
+   "count": 5,
+   "iso_type": "TC-17 type 1",
+   "height_mm": 321,
+   "note": "continuous pier"
+  },
+  {
+   "name": "P8_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 0.21,
+   "iso_type": "TC-17 type 1"
+  },
+  {
+   "name": "P8_BearingPedestals",
+   "type": "BearingPedestal",
+   "volume_m3": 0.13,
+   "height_m": [
+    0.031,
+    0.068,
+    0.057,
+    0.019
+   ],
+   "basis": "residual between drawing seat and fitted girder bottom"
+  },
+  {
+   "name": "P8_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.15
+  },
+  {
+   "name": "P9_Footing",
+   "type": "Footing",
+   "volume_m3": 400.0,
+   "station": 948.7,
+   "top_el": 21.116
+  },
+  {
+   "name": "P9_Piles",
+   "type": "BoredPile",
+   "volume_m3": 561.86,
+   "count": 6,
+   "dia_m": 2.0,
+   "length_m": 30.0
+  },
+  {
+   "name": "P9_Pier",
+   "type": "WallPier",
+   "volume_m3": 422.74,
+   "height_m": 13.5,
+   "top_el": 34.616,
+   "bearing": "CONT"
+  },
+  {
+   "name": "P9_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 0.28,
+   "count": 5,
+   "iso_type": "TC-17 type 1",
+   "height_mm": 321,
+   "note": "continuous pier"
+  },
+  {
+   "name": "P9_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 0.21,
+   "iso_type": "TC-17 type 1"
+  },
+  {
+   "name": "P9_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.15
+  },
+  {
+   "name": "A1_Footing",
+   "type": "Footing",
+   "volume_m3": 200.0,
+   "station": 467.2,
+   "top_el": 29.995
+  },
+  {
+   "name": "A1_Piles",
+   "type": "BoredPile",
+   "volume_m3": 158.02,
+   "count": 6,
+   "dia_m": 1.5,
+   "length_m": 15.0
+  },
+  {
+   "name": "A1_Breastwall",
+   "type": "Breastwall",
+   "volume_m3": 130.0,
+   "seat_el": 33.995000000000005
+  },
+  {
+   "name": "A1_Backwall",
+   "type": "Backwall",
+   "volume_m3": 24.34,
+   "top_el": 36.776,
+   "top_el_drawing": 37.545
+  },
+  {
+   "name": "A1_Wingwalls",
+   "type": "Wingwall",
+   "volume_m3": 16.27
+  },
+  {
+   "name": "A1_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 0.85,
+   "count": 5,
+   "iso_type": "TC-17 type 3",
+   "height_mm": 386,
+   "note": "abutment"
+  },
+  {
+   "name": "A1_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 0.87,
+   "iso_type": "TC-17 type 3"
+  },
+  {
+   "name": "A1_BearingPedestals",
+   "type": "BearingPedestal",
+   "volume_m3": 0.36,
+   "height_m": [
+    0.04,
+    0.077,
+    0.066,
+    0.029
+   ],
+   "basis": "residual between drawing seat and fitted girder bottom"
+  },
+  {
+   "name": "A1_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.06
+  },
+  {
+   "name": "A2_Footing",
+   "type": "Footing",
+   "volume_m3": 200.0,
+   "station": 1002.2,
+   "top_el": 30.201
+  },
+  {
+   "name": "A2_Piles",
+   "type": "BoredPile",
+   "volume_m3": 158.02,
+   "count": 6,
+   "dia_m": 1.5,
+   "length_m": 15.0
+  },
+  {
+   "name": "A2_Breastwall",
+   "type": "Breastwall",
+   "volume_m3": 130.0,
+   "seat_el": 34.201
+  },
+  {
+   "name": "A2_Backwall",
+   "type": "Backwall",
+   "volume_m3": 24.33,
+   "top_el": 36.982,
+   "top_el_drawing": 37.751
+  },
+  {
+   "name": "A2_Wingwalls",
+   "type": "Wingwall",
+   "volume_m3": 16.27
+  },
+  {
+   "name": "A2_Isolators",
+   "type": "SeismicIsolator",
+   "volume_m3": 0.85,
+   "count": 5,
+   "iso_type": "TC-17 type 3",
+   "height_mm": 386,
+   "note": "abutment"
+  },
+  {
+   "name": "A2_IsolatorPlates",
+   "type": "IsolatorPlate",
+   "volume_m3": 0.87,
+   "iso_type": "TC-17 type 3"
+  },
+  {
+   "name": "A2_BearingPedestals",
+   "type": "BearingPedestal",
+   "volume_m3": 0.35,
+   "height_m": [
+    0.038,
+    0.076,
+    0.064,
+    0.027
+   ],
+   "basis": "residual between drawing seat and fitted girder bottom"
+  },
+  {
+   "name": "A2_ShearKeys",
+   "type": "ShearBlock",
+   "volume_m3": 1.06
+  },
+  {
+   "name": "G1_Unit1",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 1,
+   "x_from": 0.75,
+   "x_to": 160.45
+  },
+  {
+   "name": "G2_Unit1",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 1,
+   "x_from": 0.75,
+   "x_to": 160.45
+  },
+  {
+   "name": "G3_Unit1",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 1,
+   "x_from": 0.75,
+   "x_to": 160.45
+  },
+  {
+   "name": "G4_Unit1",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 1,
+   "x_from": 0.75,
+   "x_to": 160.45
+  },
+  {
+   "name": "G5_Unit1",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 1,
+   "x_from": 0.75,
+   "x_to": 160.45
+  },
+  {
+   "name": "DeckSlab_Unit1",
+   "type": "DeckSlab",
+   "volume_m3": 582.29,
+   "unit": 1
+  },
+  {
+   "name": "BarrierR9_Left_Unit1",
+   "type": "JerseyBarrierR9",
+   "volume_m3": 48.83,
+   "unit": 1
+  },
+  {
+   "name": "BarrierR9_Median_Unit1",
+   "type": "JerseyBarrierR9",
+   "volume_m3": 48.83,
+   "unit": 1
+  },
+  {
+   "name": "BarrierR8_Right_Unit1",
+   "type": "ParapetR8",
+   "volume_m3": 29.78,
+   "unit": 1,
+   "detail": "TB-08 cast-in-place railing: rails 250x250, posts @1.0 m (main @4.0 m), X diagonals"
+  },
+  {
+   "name": "Asphalt_Roadway_Unit1",
+   "type": "AsphaltWearingSurface",
+   "volume_m3": 63.1,
+   "thickness_m": 0.05,
+   "width_m": 7.9
+  },
+  {
+   "name": "Asphalt_BikeLane_Unit1",
+   "type": "AsphaltWearingSurface",
+   "volume_m3": 23.96,
+   "thickness_m": 0.05,
+   "width_m": 3.0
+  },
+  {
+   "name": "Marking_CentreDoubleYellow_Unit1",
+   "type": "LaneMarking",
+   "volume_m3": 0.23,
+   "pattern": "double solid yellow (assumed)"
+  },
+  {
+   "name": "Marking_White_Unit1",
+   "type": "LaneMarking",
+   "volume_m3": 0.33,
+   "pattern": "edge lines + bike-lane dashed centre (assumed)"
+  },
+  {
+   "name": "Railing_Unit1",
+   "type": "SteelRailing",
+   "volume_m3": 3.43,
+   "unit": 1
+  },
+  {
+   "name": "G1_Unit2",
+   "type": "SteelPlateGirder",
+   "volume_m3": 16.87,
+   "unit": 2,
+   "x_from": 160.55,
+   "x_to": 374.45
+  },
+  {
+   "name": "G2_Unit2",
+   "type": "SteelPlateGirder",
+   "volume_m3": 16.87,
+   "unit": 2,
+   "x_from": 160.55,
+   "x_to": 374.45
+  },
+  {
+   "name": "G3_Unit2",
+   "type": "SteelPlateGirder",
+   "volume_m3": 16.87,
+   "unit": 2,
+   "x_from": 160.55,
+   "x_to": 374.45
+  },
+  {
+   "name": "G4_Unit2",
+   "type": "SteelPlateGirder",
+   "volume_m3": 16.87,
+   "unit": 2,
+   "x_from": 160.55,
+   "x_to": 374.45
+  },
+  {
+   "name": "G5_Unit2",
+   "type": "SteelPlateGirder",
+   "volume_m3": 16.87,
+   "unit": 2,
+   "x_from": 160.55,
+   "x_to": 374.45
+  },
+  {
+   "name": "DeckSlab_Unit2",
+   "type": "DeckSlab",
+   "volume_m3": 779.67,
+   "unit": 2
+  },
+  {
+   "name": "BarrierR9_Left_Unit2",
+   "type": "JerseyBarrierR9",
+   "volume_m3": 65.38,
+   "unit": 2
+  },
+  {
+   "name": "BarrierR9_Median_Unit2",
+   "type": "JerseyBarrierR9",
+   "volume_m3": 65.38,
+   "unit": 2
+  },
+  {
+   "name": "BarrierR8_Right_Unit2",
+   "type": "ParapetR8",
+   "volume_m3": 39.88,
+   "unit": 2,
+   "detail": "TB-08 cast-in-place railing: rails 250x250, posts @1.0 m (main @4.0 m), X diagonals"
+  },
+  {
+   "name": "Asphalt_Roadway_Unit2",
+   "type": "AsphaltWearingSurface",
+   "volume_m3": 84.49,
+   "thickness_m": 0.05,
+   "width_m": 7.9
+  },
+  {
+   "name": "Asphalt_BikeLane_Unit2",
+   "type": "AsphaltWearingSurface",
+   "volume_m3": 32.08,
+   "thickness_m": 0.05,
+   "width_m": 3.0
+  },
+  {
+   "name": "Marking_CentreDoubleYellow_Unit2",
+   "type": "LaneMarking",
+   "volume_m3": 0.31,
+   "pattern": "double solid yellow (assumed)"
+  },
+  {
+   "name": "Marking_White_Unit2",
+   "type": "LaneMarking",
+   "volume_m3": 0.45,
+   "pattern": "edge lines + bike-lane dashed centre (assumed)"
+  },
+  {
+   "name": "Railing_Unit2",
+   "type": "SteelRailing",
+   "volume_m3": 4.59,
+   "unit": 2
+  },
+  {
+   "name": "G1_Unit3",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 3,
+   "x_from": 374.55,
+   "x_to": 534.25
+  },
+  {
+   "name": "G2_Unit3",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 3,
+   "x_from": 374.55,
+   "x_to": 534.25
+  },
+  {
+   "name": "G3_Unit3",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 3,
+   "x_from": 374.55,
+   "x_to": 534.25
+  },
+  {
+   "name": "G4_Unit3",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 3,
+   "x_from": 374.55,
+   "x_to": 534.25
+  },
+  {
+   "name": "G5_Unit3",
+   "type": "SteelPlateGirder",
+   "volume_m3": 12.56,
+   "unit": 3,
+   "x_from": 374.55,
+   "x_to": 534.25
+  },
+  {
+   "name": "DeckSlab_Unit3",
+   "type": "DeckSlab",
+   "volume_m3": 582.29,
+   "unit": 3
+  },
+  {
+   "name": "BarrierR9_Left_Unit3",
+   "type": "JerseyBarrierR9",
+   "volume_m3": 48.83,
+   "unit": 3
+  },
+  {
+   "name": "BarrierR9_Median_Unit3",
+   "type": "JerseyBarrierR9",
+   "volume_m3": 48.83,
+   "unit": 3
+  },
+  {
+   "name": "BarrierR8_Right_Unit3",
+   "type": "ParapetR8",
+   "volume_m3": 29.78,
+   "unit": 3,
+   "detail": "TB-08 cast-in-place railing: rails 250x250, posts @1.0 m (main @4.0 m), X diagonals"
+  },
+  {
+   "name": "Asphalt_Roadway_Unit3",
+   "type": "AsphaltWearingSurface",
+   "volume_m3": 63.1,
+   "thickness_m": 0.05,
+   "width_m": 7.9
+  },
+  {
+   "name": "Asphalt_BikeLane_Unit3",
+   "type": "AsphaltWearingSurface",
+   "volume_m3": 23.96,
+   "thickness_m": 0.05,
+   "width_m": 3.0
+  },
+  {
+   "name": "Marking_CentreDoubleYellow_Unit3",
+   "type": "LaneMarking",
+   "volume_m3": 0.23,
+   "pattern": "double solid yellow (assumed)"
+  },
+  {
+   "name": "Marking_White_Unit3",
+   "type": "LaneMarking",
+   "volume_m3": 0.33,
+   "pattern": "edge lines + bike-lane dashed centre (assumed)"
+  },
+  {
+   "name": "Railing_Unit3",
+   "type": "SteelRailing",
+   "volume_m3": 3.43,
+   "unit": 3
+  },
+  {
+   "name": "CrossFrames_CF1_Span1",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 1
+  },
+  {
+   "name": "CrossFrames_CF2_Span1",
+   "type": "CrossFrame",
+   "volume_m3": 2.96,
+   "frame": "CF-2 (X, support)",
+   "span": 1
+  },
+  {
+   "name": "CrossFrames_CF1_Span2",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 2
+  },
+  {
+   "name": "CrossFrames_CF2_Span2",
+   "type": "CrossFrame",
+   "volume_m3": 1.54,
+   "frame": "CF-2 (X, support)",
+   "span": 2
+  },
+  {
+   "name": "CrossFrames_CF1_Span3",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 3
+  },
+  {
+   "name": "CrossFrames_CF2_Span3",
+   "type": "CrossFrame",
+   "volume_m3": 1.53,
+   "frame": "CF-2 (X, support)",
+   "span": 3
+  },
+  {
+   "name": "CrossFrames_CF1_Span4",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 4
+  },
+  {
+   "name": "CrossFrames_CF2_Span4",
+   "type": "CrossFrame",
+   "volume_m3": 3.08,
+   "frame": "CF-2 (X, support)",
+   "span": 4
+  },
+  {
+   "name": "CrossFrames_CF1_Span5",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 5
+  },
+  {
+   "name": "CrossFrames_CF2_Span5",
+   "type": "CrossFrame",
+   "volume_m3": 1.54,
+   "frame": "CF-2 (X, support)",
+   "span": 5
+  },
+  {
+   "name": "CrossFrames_CF1_Span6",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 6
+  },
+  {
+   "name": "CrossFrames_CF2_Span6",
+   "type": "CrossFrame",
+   "volume_m3": 1.54,
+   "frame": "CF-2 (X, support)",
+   "span": 6
+  },
+  {
+   "name": "CrossFrames_CF1_Span7",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 7
+  },
+  {
+   "name": "CrossFrames_CF2_Span7",
+   "type": "CrossFrame",
+   "volume_m3": 1.53,
+   "frame": "CF-2 (X, support)",
+   "span": 7
+  },
+  {
+   "name": "CrossFrames_CF1_Span8",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 8
+  },
+  {
+   "name": "CrossFrames_CF2_Span8",
+   "type": "CrossFrame",
+   "volume_m3": 3.08,
+   "frame": "CF-2 (X, support)",
+   "span": 8
+  },
+  {
+   "name": "CrossFrames_CF1_Span9",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 9
+  },
+  {
+   "name": "CrossFrames_CF2_Span9",
+   "type": "CrossFrame",
+   "volume_m3": 1.54,
+   "frame": "CF-2 (X, support)",
+   "span": 9
+  },
+  {
+   "name": "CrossFrames_CF1_Span10",
+   "type": "CrossFrame",
+   "volume_m3": 6.13,
+   "frame": "CF-1 (X, intermediate)",
+   "span": 10
+  },
+  {
+   "name": "CrossFrames_CF2_Span10",
+   "type": "CrossFrame",
+   "volume_m3": 1.41,
+   "frame": "CF-2 (X, support)",
+   "span": 10
+  }
+ ]
+}

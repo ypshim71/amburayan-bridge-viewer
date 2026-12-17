@@ -1,0 +1,71 @@
+// Asset paths (served from ../data via vite publicDir) and UI presets.
+export const ASSETS = {
+  bridge: '/amburayan_bridge.glb',
+  oldBridge: '/amburayan_old_bridge_v1.glb',
+  terrain: '/terrain.json',
+  terrainImage: '/terrain_s2.jpg',
+};
+
+// Toggle groups for the new bridge, by glTF extras "type".
+export const GROUPS = [
+  { k: 'pile', n: '말뚝', t: ['BoredPile'], c: '#736e66' },
+  { k: 'found', n: '기초', t: ['Footing'], c: '#8c8780' },
+  { k: 'sub', n: '교각·교대', t: ['WallPier', 'Breastwall', 'Backwall', 'Wingwall'], c: '#b8b8b3' },
+  { k: 'brg', n: '받침·전단키', t: ['SeismicIsolator', 'IsolatorPlate', 'BearingPedestal', 'ShearBlock'], c: '#262626' },
+  { k: 'gir', n: '강거더', t: ['SteelPlateGirder'], c: '#2e5c9e' },
+  { k: 'cf', n: '가로 브레이싱(CF-1·CF-2)', t: ['CrossFrame'], c: '#4f7cc0' },
+  { k: 'deck', n: '바닥판', t: ['DeckSlab'], c: '#cccbc7' },
+  { k: 'pave', n: '아스팔트·차선', t: ['AsphaltWearingSurface', 'LaneMarking'], c: '#38383a' },
+  { k: 'bar', n: '방호벽·난간', t: ['JerseyBarrierR9', 'ParapetR8', 'SteelRailing'], c: '#e0e0db' },
+];
+
+// Cesium ion Stories slide links, shown as cards in the 위치도 tab (nav.js moves #locstories there).
+// url: Story 공개 링크(…/stories/viewer/?id=…#slide-id-…). 비어 있으면 '링크 미설정'으로 표시.
+// img: data/ 안의 썸네일 경로(선택). 모델 수정 시 ion 재업로드와 Story 갱신 필요.
+export const STORY = {
+  model: '신설교 amburayan_bridge_v1_ion.glb (자산 6262182) + 구교 amburayan_old_bridge_v1_ion.glb (자산 6263295)',
+  placement: 'Heading −1.7°, 높이 39.40 m (도면 BM 미확인: 약 9.5 m 떠 있을 수 있음)',
+};
+const STORY_URL = 'https://ion.cesium.com/stories/viewer/?id=a05e0e83-1ef5-404d-9d18-0d66159d900e';
+export const STORIES = [
+  { n: '전경', d: '위에서 본 신설교·기존교와 하천', url: `${STORY_URL}#slide-id-472155`, img: '' },
+  { n: '시점', d: '현재 전경과 같은 카메라(시점 재저장 필요)', url: `${STORY_URL}#slide-id-472156`, img: '' },
+  { n: '입면', d: '남쪽 Sudipen에서 북쪽을 본 조감', url: `${STORY_URL}#slide-id-472157`, img: '' },
+];
+
+// 위치도 > Cesium 3D: ion용 GLB를 앱에서 직접 읽어 ion과 같은 배치값으로 놓는다(모델을 다시 만들면 새로고침만으로 반영).
+// GLB: 원점 = 교량 중앙(X 267.5), 방위 154° 반영(rotY(90−154°)). 높이는 타원체고(EGM96 N 반영).
+// 토큰: app/.env.local 의 VITE_CESIUM_ION_TOKEN(읽기 전용). 빌드 결과에 들어가므로 쓰기 권한 토큰 금지.
+export const CESIUM = {
+  lon: 120.4627941274,
+  lat: 16.912144535,
+  height: 39.40,
+  heightBM: 29.94, // 도면 표고 − DEM 평균차 9.46 m 보정(검토용)
+  heading: -1.7,
+  glbBearing: 154,
+  models: [
+    { k: 'new', n: '신설교', url: '/amburayan_bridge_v1_ion.glb' },
+    { k: 'old', n: '구교(사진 추정)', url: '/amburayan_old_bridge_v1_ion.glb' },
+  ],
+  // 시점: 교량 좌표(X 측점 거리, Y 표고, Z 교축 직각, +Z = 구교 쪽)의 카메라 위치 → 바라볼 점
+  views: [
+    { n: '전경', eye: [-260, 330, -420], at: [267.5, 25, 0] },
+    { n: '평면(위)', eye: [267.5, 750, 40], at: [267.5, 30, 0] },
+    { n: '운전자', eye: [3, 38.3, 0.5], at: [140, 38.6, 0.5] },
+    { n: '입면(하류)', eye: [267.5, 40, 520], at: [267.5, 25, 0] },
+    { n: '교대 A1', eye: [-70, 45, 60], at: [10, 30, 0] },
+  ],
+};
+
+// Camera presets: [position, target] in model coords.
+export const VIEWS = {
+  iso: ['전체', [-120, 160, 220], [267.5, 30, 0]],
+  side: ['측면', [267.5, 35, 520], [267.5, 25, 0]],
+  pier: ['교각 P5', [245, 48, 40], [267.5, 30, 0]],
+  abut: ['교대 A1', [-30, 45, 30], [2, 32, 0]],
+  terr: ['지형 전체', [-420, 420, 620], [267.5, 20, 0]],
+  pair: ['신·구교', [190, 50, -45], [250, 32, 10]],
+  obrg: ['구교 받침', [261, 33.6, 26], [267.5, 35.6, 21.4]],
+  abuts: ['신·구 교대 A1', [28, 44, -22], [0, 32, 9]],
+  oa2: ['구교 교대 A2', [503, 37, 62], [534, 32, 26]],
+};
