@@ -1,6 +1,7 @@
 // 위치도 > Cesium 3D. ion용 GLB(data/*_ion.glb)를 직접 읽어 ion 자산과 같은 배치값으로 놓는다.
 // 모델을 다시 만들면 새로고침만으로 반영된다(ion 재업로드·Story 갱신 불필요).
 // CESIUM_BASE_URL은 이 모듈을 import하기 전에 nav.js가 정한다.
+import { jointViews, showJoints } from '../jointViews.js';
 import * as Cesium from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 import { CESIUM as C } from '../config.js';
@@ -14,7 +15,7 @@ export function createCesium(root) {
 <div class="ces-view"></div>
 <div class="ces-ui" role="group" aria-label="Cesium 3D 설정">
   <h2>Cesium 3D</h2>
-  <div class="ces-row" id="ces-models"></div>
+  <div class="ces-row" id="ces-models"><label><input type="checkbox" id="ces-joints" checked> 신축이음</label></div>
   <label class="ces-f">배경 <select id="ces-bg"></select></label>
   <label class="ces-f">높이 <select id="ces-h">
     <option value="${C.height}">${C.height.toFixed(2)} m (ion과 같음)</option>
@@ -53,6 +54,24 @@ export function createCesium(root) {
   };
 
   const models = {};
+  let google = null;
+  let apronMask = null;
+  const syncMask = () => {
+    if (apronMask) apronMask.enabled = !!models.old?.show;
+  };
+  async function maskOldApron(tiles) {
+    if (!Cesium.ClippingPolygonCollection.isSupported(scene)) return;
+    const response = await fetch(BASE + 'old_a1_mask.json');
+    if (!response.ok || viewer.isDestroyed()) return;
+    const ring = await response.json();
+    if (viewer.isDestroyed() || tiles.isDestroyed()) return;
+    const positions = ring.map(([x, z]) => world([x, 0, z]));
+    apronMask = new Cesium.ClippingPolygonCollection({
+      polygons: [new Cesium.ClippingPolygon({ positions })],
+    });
+    tiles.clippingPolygons = apronMask;
+    syncMask();
+  }
   const box = $('#ces-models');
   for (const m of C.models) {
     box.insertAdjacentHTML('beforeend', `<label><input type="checkbox" data-k="${m.k}" checked> ${m.n}</label>`);
@@ -62,11 +81,17 @@ export function createCesium(root) {
     }).then((model) => {
       model.show = box.querySelector(`[data-k="${m.k}"]`).checked;
       models[m.k] = scene.primitives.add(model);
+      const syncJoints = () => showJoints(model, m.k, $('#ces-joints').checked);
+      if (model.ready) syncJoints();
+      else model.readyEvent.addEventListener(syncJoints);
+      $('#ces-joints').addEventListener('change', syncJoints);
+      syncMask();
     }).catch((e) => { console.error(e); msg(`${m.n} 모델을 불러오지 못했습니다: ${m.url}`); });
   }
   box.addEventListener('change', (e) => {
     const mdl = models[e.target.dataset.k];
     if (mdl) mdl.show = e.target.checked;
+    syncMask();
   });
 
   $('#ces-h').addEventListener('change', (e) => {
@@ -76,7 +101,6 @@ export function createCesium(root) {
 
   // 배경: Google 실사 3D(지구 숨김) / 지형 + 위성 영상. 토큰이 없으면 배경 없이 모델만.
   const bg = $('#ces-bg');
-  let google = null;
   if (!TOKEN) {
     bg.innerHTML = '<option>없음 (토큰 미설정)</option>';
     bg.disabled = true;
@@ -87,6 +111,7 @@ export function createCesium(root) {
       if (v === 'google' && !google) {
         try {
           google = scene.primitives.add(await Cesium.createGooglePhotorealistic3DTileset({ onlyUsingWithGoogleGeocoder: true }));
+          maskOldApron(google).catch(() => console.warn("A1 terrain mask unavailable"));
         } catch (e) { console.error(e); msg('Google 실사 3D를 불러오지 못했습니다. 지형 + 위성 영상으로 바꿉니다.'); bg.value = 'terrain'; v = 'terrain'; }
       }
       if (google) google.show = v === 'google';
@@ -108,6 +133,12 @@ export function createCesium(root) {
   const vb = $('#ces-views');
   C.views.forEach((v, i) => vb.insertAdjacentHTML('beforeend', `<button type="button" data-i="${i}">${v.n}</button>`));
   vb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) fly(C.views[+b.dataset.i]); });
+  jointViews(vb, (eye, at) => fly({ eye, at }, .6), (old, both) => {
+    if (!$('#ces-joints').checked) $('#ces-joints').click();
+    for (const el of box.querySelectorAll('[data-k]')) {
+      if ((both || el.dataset.k === (old ? 'old' : 'new')) && !el.checked) el.click();
+    }
+  });
   fly(C.views[0], 0);
 
   return { viewer, world };

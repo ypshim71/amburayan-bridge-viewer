@@ -134,7 +134,12 @@ COL = {
 scene = trimesh.Scene()
 meta = []
 
+from expansion_joints import Joints, COLORS
+COL.update(COLORS)
+joints = Joints(False, crown)
+
 def add(name, mesh, mat, kind, **props):
+    mesh = joints.recess(name, mesh, kind)
     if ION_AZ is not None:
         mesh.apply_translation([-L / 2, 0, 0])
         mesh.apply_transform(trimesh.transformations.rotation_matrix(np.radians(90 - ION_AZ), [0, 1, 0]))
@@ -424,6 +429,7 @@ for sp in range(1, NSPAN + 1):
     add(f"CrossFrames_CF2_Span{sp}", trimesh.util.concatenate(supp), "steel", "CrossFrame", frame="CF-2 (X, support)", span=sp)
 
 scene.metadata["extras"] = {"project": "Amburayan Bridge (DED, DPWH RO I)", "axes": "X=station from STA 0+467.200, Y=elevation, Z=transverse (+ right toward Vigan)"}
+joints.emit(add)
 scene.export(OUT)
 
 # ---------------- report ----------------

@@ -1,3 +1,4 @@
+import { jointViews } from './jointViews.js';
 import { ASSETS, GROUPS, VIEWS, STORIES, STORY, FACTS } from './config.js';
 import { createViewer } from './viewer.js';
 import { loadBridge, loadOldBridge, loadTerrain } from './layers.js';
@@ -29,6 +30,12 @@ for (const [k, [label]] of Object.entries(VIEWS)) {
   b.addEventListener('click', () => viewer.goTo(VIEWS[k].slice(1)));
   $('views').append(b);
 }
+
+jointViews($('views'), (eye, at) => viewer.goTo([eye, at]), (old, both) => {
+  for (const id of old || both ? ['g-joint', 'g-old'] : ['g-joint']) {
+    if (!$(id).checked) $(id).click();
+  }
+});
 
 for (const s of STORIES) {
   const card = document.createElement(s.url ? 'a' : 'div');

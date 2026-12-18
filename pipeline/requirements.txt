@@ -9,3 +9,4 @@ rasterio
 matplotlib
 geographiclib
 egm96
+manifold3d>=3.0

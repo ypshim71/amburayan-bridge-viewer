@@ -1,8 +1,8 @@
 {
  "profile_coeffs_a_b_c": [
-  -3.3773171942556584e-05,
-  0.01845289299440538,
-  36.776176396360285
+  -3.377317194255646e-05,
+  0.018452892994405317,
+  36.77617639636028
  ],
  "crown_el_at": {
   "467.200": 36.776,
@@ -654,7 +654,7 @@
   {
    "name": "A1_Backwall",
    "type": "Backwall",
-   "volume_m3": 24.34,
+   "volume_m3": 23.78,
    "top_el": 36.776,
    "top_el_drawing": 37.545
   },
@@ -719,7 +719,7 @@
   {
    "name": "A2_Backwall",
    "type": "Backwall",
-   "volume_m3": 24.33,
+   "volume_m3": 23.78,
    "top_el": 36.982,
    "top_el_drawing": 37.751
   },
@@ -803,7 +803,7 @@
   {
    "name": "DeckSlab_Unit1",
    "type": "DeckSlab",
-   "volume_m3": 582.29,
+   "volume_m3": 581.38,
    "unit": 1
   },
   {
@@ -828,14 +828,14 @@
   {
    "name": "Asphalt_Roadway_Unit1",
    "type": "AsphaltWearingSurface",
-   "volume_m3": 63.1,
+   "volume_m3": 62.8,
    "thickness_m": 0.05,
    "width_m": 7.9
   },
   {
    "name": "Asphalt_BikeLane_Unit1",
    "type": "AsphaltWearingSurface",
-   "volume_m3": 23.96,
+   "volume_m3": 23.85,
    "thickness_m": 0.05,
    "width_m": 3.0
   },
@@ -900,7 +900,7 @@
   {
    "name": "DeckSlab_Unit2",
    "type": "DeckSlab",
-   "volume_m3": 779.67,
+   "volume_m3": 778.81,
    "unit": 2
   },
   {
@@ -925,14 +925,14 @@
   {
    "name": "Asphalt_Roadway_Unit2",
    "type": "AsphaltWearingSurface",
-   "volume_m3": 84.49,
+   "volume_m3": 84.21,
    "thickness_m": 0.05,
    "width_m": 7.9
   },
   {
    "name": "Asphalt_BikeLane_Unit2",
    "type": "AsphaltWearingSurface",
-   "volume_m3": 32.08,
+   "volume_m3": 31.98,
    "thickness_m": 0.05,
    "width_m": 3.0
   },
@@ -997,7 +997,7 @@
   {
    "name": "DeckSlab_Unit3",
    "type": "DeckSlab",
-   "volume_m3": 582.29,
+   "volume_m3": 581.38,
    "unit": 3
   },
   {
@@ -1022,14 +1022,14 @@
   {
    "name": "Asphalt_Roadway_Unit3",
    "type": "AsphaltWearingSurface",
-   "volume_m3": 63.1,
+   "volume_m3": 62.8,
    "thickness_m": 0.05,
    "width_m": 7.9
   },
   {
    "name": "Asphalt_BikeLane_Unit3",
    "type": "AsphaltWearingSurface",
-   "volume_m3": 23.96,
+   "volume_m3": 23.85,
    "thickness_m": 0.05,
    "width_m": 3.0
   },
@@ -1190,6 +1190,286 @@
    "volume_m3": 1.41,
    "frame": "CF-2 (X, support)",
    "span": 10
+  },
+  {
+   "name": "EJ_NEW_A1_Concrete",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.92,
+   "location": "A1",
+   "component": "Concrete",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A1_Seal",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.11,
+   "location": "A1",
+   "component": "Seal",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A1_Steel",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.17,
+   "location": "A1",
+   "component": "Steel",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A1_Anchors",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "A1",
+   "component": "Anchors",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A1_Bolts",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "A1",
+   "component": "Bolts",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A1_Cover",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.12,
+   "location": "A1",
+   "component": "Cover",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A1_Ribs",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "A1",
+   "component": "Ribs",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P3_Concrete",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.92,
+   "location": "P3",
+   "component": "Concrete",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P3_Seal",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.11,
+   "location": "P3",
+   "component": "Seal",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P3_Steel",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.17,
+   "location": "P3",
+   "component": "Steel",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P3_Anchors",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "P3",
+   "component": "Anchors",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P3_Bolts",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "P3",
+   "component": "Bolts",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P3_Cover",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.12,
+   "location": "P3",
+   "component": "Cover",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P3_Ribs",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "P3",
+   "component": "Ribs",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P7_Concrete",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.92,
+   "location": "P7",
+   "component": "Concrete",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P7_Seal",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.11,
+   "location": "P7",
+   "component": "Seal",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P7_Steel",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.17,
+   "location": "P7",
+   "component": "Steel",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P7_Anchors",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "P7",
+   "component": "Anchors",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P7_Bolts",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "P7",
+   "component": "Bolts",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P7_Cover",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.12,
+   "location": "P7",
+   "component": "Cover",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_P7_Ribs",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "P7",
+   "component": "Ribs",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A2_Concrete",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.92,
+   "location": "A2",
+   "component": "Concrete",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A2_Seal",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.11,
+   "location": "A2",
+   "component": "Seal",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A2_Steel",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.17,
+   "location": "A2",
+   "component": "Steel",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A2_Anchors",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "A2",
+   "component": "Anchors",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A2_Bolts",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "A2",
+   "component": "Bolts",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A2_Cover",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.12,
+   "location": "A2",
+   "component": "Cover",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
+  },
+  {
+   "name": "EJ_NEW_A2_Ribs",
+   "type": "ExpansionJoint",
+   "volume_m3": 0.0,
+   "location": "A2",
+   "component": "Ribs",
+   "installation_mm": 820,
+   "system": "NL-110FL (TC-27)",
+   "basis": "TC-27 for information, schematic details"
   }
  ]
 }

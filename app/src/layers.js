@@ -48,9 +48,10 @@ export async function loadOldBridge(viewer, url) {
   const $ = (i) => document.getElementById(i);
   const sync = () => {
     const on = $('g-old').checked;
-    body.forEach((m) => (m.visible = on));
+    body.forEach((m) => (m.visible = on && (typeOf(m) !== 'ExpansionJoint' || $('g-joint').checked)));
     lights.forEach((m) => (m.visible = on && $('g-light').checked));
   };
+  $('g-joint').addEventListener('change', sync);
   $('g-old').addEventListener('change', sync);
   $('g-light').addEventListener('change', sync);
 }
