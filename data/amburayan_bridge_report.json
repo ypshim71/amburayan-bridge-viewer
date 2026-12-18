@@ -763,42 +763,42 @@
   {
    "name": "G1_Unit1",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 1,
-   "x_from": 0.75,
-   "x_to": 160.45
+   "x_from": 0.85,
+   "x_to": 160.35
   },
   {
    "name": "G2_Unit1",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 1,
-   "x_from": 0.75,
-   "x_to": 160.45
+   "x_from": 0.85,
+   "x_to": 160.35
   },
   {
    "name": "G3_Unit1",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 1,
-   "x_from": 0.75,
-   "x_to": 160.45
+   "x_from": 0.85,
+   "x_to": 160.35
   },
   {
    "name": "G4_Unit1",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 1,
-   "x_from": 0.75,
-   "x_to": 160.45
+   "x_from": 0.85,
+   "x_to": 160.35
   },
   {
    "name": "G5_Unit1",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 1,
-   "x_from": 0.75,
-   "x_to": 160.45
+   "x_from": 0.85,
+   "x_to": 160.35
   },
   {
    "name": "DeckSlab_Unit1",
@@ -860,42 +860,42 @@
   {
    "name": "G1_Unit2",
    "type": "SteelPlateGirder",
-   "volume_m3": 16.87,
+   "volume_m3": 16.85,
    "unit": 2,
-   "x_from": 160.55,
-   "x_to": 374.45
+   "x_from": 160.65,
+   "x_to": 374.35
   },
   {
    "name": "G2_Unit2",
    "type": "SteelPlateGirder",
-   "volume_m3": 16.87,
+   "volume_m3": 16.85,
    "unit": 2,
-   "x_from": 160.55,
-   "x_to": 374.45
+   "x_from": 160.65,
+   "x_to": 374.35
   },
   {
    "name": "G3_Unit2",
    "type": "SteelPlateGirder",
-   "volume_m3": 16.87,
+   "volume_m3": 16.85,
    "unit": 2,
-   "x_from": 160.55,
-   "x_to": 374.45
+   "x_from": 160.65,
+   "x_to": 374.35
   },
   {
    "name": "G4_Unit2",
    "type": "SteelPlateGirder",
-   "volume_m3": 16.87,
+   "volume_m3": 16.85,
    "unit": 2,
-   "x_from": 160.55,
-   "x_to": 374.45
+   "x_from": 160.65,
+   "x_to": 374.35
   },
   {
    "name": "G5_Unit2",
    "type": "SteelPlateGirder",
-   "volume_m3": 16.87,
+   "volume_m3": 16.85,
    "unit": 2,
-   "x_from": 160.55,
-   "x_to": 374.45
+   "x_from": 160.65,
+   "x_to": 374.35
   },
   {
    "name": "DeckSlab_Unit2",
@@ -957,42 +957,42 @@
   {
    "name": "G1_Unit3",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 3,
-   "x_from": 374.55,
-   "x_to": 534.25
+   "x_from": 374.65,
+   "x_to": 534.15
   },
   {
    "name": "G2_Unit3",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 3,
-   "x_from": 374.55,
-   "x_to": 534.25
+   "x_from": 374.65,
+   "x_to": 534.15
   },
   {
    "name": "G3_Unit3",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 3,
-   "x_from": 374.55,
-   "x_to": 534.25
+   "x_from": 374.65,
+   "x_to": 534.15
   },
   {
    "name": "G4_Unit3",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 3,
-   "x_from": 374.55,
-   "x_to": 534.25
+   "x_from": 374.65,
+   "x_to": 534.15
   },
   {
    "name": "G5_Unit3",
    "type": "SteelPlateGirder",
-   "volume_m3": 12.56,
+   "volume_m3": 12.54,
    "unit": 3,
-   "x_from": 374.55,
-   "x_to": 534.25
+   "x_from": 374.65,
+   "x_to": 534.15
   },
   {
    "name": "DeckSlab_Unit3",

@@ -36,8 +36,10 @@ DECK_L, DECK_R = -6.075, 6.075
 CROWN_Z = DECK_L + 0.05 + 0.45 + 3.95  # CL of main roadway = -1.625
 XFALL = 0.015
 SLAB_T, SLAB_AT_GIRDER = 0.25, 0.385
-GIRDER_END = 0.75                      # girder end from back of backwall
-EXP_GAP = 0.05                         # half gap at expansion piers
+GIRDER_END = 0.85                      # girder end from back of backwall (150 mm from the joint CL at 0.70; user 2026-12-18)
+EXP_GAP = 0.05                         # half gap of the deck slab at expansion piers
+GIRDER_HALF_GAP = 0.15                 # half gap of the steel girders at expansion piers (300 mm; user 2026-12-18)
+CF_EXP_OFFSET = 0.40                   # support cross frame from the expansion pier CL (layout plans)
 
 def xfall(z):
     return -XFALL * abs(z - CROWN_Z)
@@ -239,9 +241,9 @@ abutment("A2", ABUT_CAP_EL["B"], -1, L)
 
 # ---------------- superstructure ----------------
 UNITS = [  # continuous units split at expansion piers
-    (GIRDER_END, PIER_X[2] - EXP_GAP),
-    (PIER_X[2] + EXP_GAP, PIER_X[6] - EXP_GAP),
-    (PIER_X[6] + EXP_GAP, L - GIRDER_END),
+    (GIRDER_END, PIER_X[2] - GIRDER_HALF_GAP),
+    (PIER_X[2] + GIRDER_HALF_GAP, PIER_X[6] - GIRDER_HALF_GAP),
+    (PIER_X[6] + GIRDER_HALF_GAP, L - GIRDER_END),
 ]
 haunch_breaks = [p + d for p in PIER_X for d in (-L_HAUNCH, 0.0, L_HAUNCH)]
 
@@ -305,8 +307,8 @@ for u, (ux0, ux1) in enumerate(UNITS, start=1):
     for gi, gz in enumerate(GIRDER_Z, start=1):
         add(f"G{gi}_Unit{u}", sweep(xs, girder_section(gz)), "steel", "SteelPlateGirder",
             unit=u, x_from=round(ux0, 3), x_to=round(ux1, 3))
-    dx0 = 0.7 if u == 1 else ux0
-    dx1 = L - 0.7 if u == 3 else ux1
+    dx0 = 0.7 if u == 1 else ux0 - GIRDER_HALF_GAP + EXP_GAP          # deck keeps its 100 mm gap
+    dx1 = L - 0.7 if u == 3 else ux1 + GIRDER_HALF_GAP - EXP_GAP
     dxs = xs_between(dx0, dx1, 2.0)
     add(f"DeckSlab_Unit{u}", sweep(dxs, slab_section), "deck", "DeckSlab", unit=u)
     add(f"BarrierR9_Left_Unit{u}", sweep(dxs, jersey(DECK_L + 0.05, +1)), "barrier", "JerseyBarrierR9", unit=u)
@@ -414,7 +416,7 @@ def cross_frame(x, support):
     return parts
 
 for sp in range(1, NSPAN + 1):
-    xs0 = SPAN * (sp - 1) + (EXP_GAP * 8 if sp - 1 in PIER_EXP else 0.0)
+    xs0 = SPAN * (sp - 1) + (CF_EXP_OFFSET if sp - 1 in PIER_EXP else 0.0)
     pos = [xs0]
     for v in SPAN_SEQ[sp]:
         pos.append(pos[-1] + v / 1000.0)

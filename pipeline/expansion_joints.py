@@ -26,7 +26,7 @@ class Joints:
 
     def recess(self,name,mesh,kind):
         pavement = kind in ('LaneMarking','AsphaltWearingSurface') or '_Approach_Asphalt' in name or '_Approach_Marking' in name
-        walk = name == 'OLD_Sidewalks'
+        walk = name == 'OLD_Sidewalks' or name.endswith('_Sidewalk_Ext')
         if not (pavement or walk or kind in ('DeckSlab','Backwall')):
             return mesh
         tools = []
@@ -101,9 +101,8 @@ class Joints:
                     pin('Bolts',s*(e-.013 if old else e-.022),z,-.008,.005,.009 if old else .014)
             walks = [(13.37,14.57),(22.17,23.37)] if old else [(2.775,5.775)]
             for l,r in walks:
-                # Stop at existing end blocks, outside the old deck.
-                a = 0 if old and site=='A1' else -h
-                b = 0 if old and site=='A2' else h
+                # Old bridge: the sidewalk continues past the abutment joints (wingwall length), so full width.
+                a, b = -h, h
                 top = .20 if old else 0
                 strip('Cover',a,b,l,r,top-(.04 if old else .05),top)
                 for z in np.arange(l+.055,r-.03,.09):

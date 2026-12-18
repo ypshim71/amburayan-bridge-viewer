@@ -61,14 +61,14 @@ export function createCesium(root) {
   };
   async function maskOldApron(tiles) {
     if (!Cesium.ClippingPolygonCollection.isSupported(scene)) return;
-    const response = await fetch(BASE + 'old_a1_mask.json');
-    if (!response.ok || viewer.isDestroyed()) return;
-    const ring = await response.json();
+    // 구교 A1·A2 앞성토 자리(build_old_bridge.py --ion 이 만든 old_a1/a2_mask.json). 없는 파일은 건너뛴다.
+    const rings = await Promise.all(['old_a1_mask.json', 'old_a2_mask.json'].map((f) =>
+      fetch(BASE + f).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
     if (viewer.isDestroyed() || tiles.isDestroyed()) return;
-    const positions = ring.map(([x, z]) => world([x, 0, z]));
-    apronMask = new Cesium.ClippingPolygonCollection({
-      polygons: [new Cesium.ClippingPolygon({ positions })],
-    });
+    const polygons = rings.filter(Boolean).map((ring) =>
+      new Cesium.ClippingPolygon({ positions: ring.map(([x, z]) => world([x, 0, z])) }));
+    if (!polygons.length) return;
+    apronMask = new Cesium.ClippingPolygonCollection({ polygons });
     tiles.clippingPolygons = apronMask;
     syncMask();
   }

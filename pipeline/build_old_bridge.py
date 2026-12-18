@@ -21,7 +21,10 @@ SLAB_T = 0.25
 G_Z = [-3.0, 3.0]              # 2-girder (photos 1, 9): spacing 6.0 m, overhang 2.0 m
 G_D = 2.4                       # constant depth (photo estimate)
 PIER_W, PIER_T = 8.5, 2.5       # rectangular wall pier, transverse x longitudinal
-G_END, BRG_X = 0.6, 1.25        # girder end / abutment bearing line from back face of backwall (estimate)
+G_END, BRG_X = 0.65, 1.25       # girder end (150 mm from the 0.5 m backwall front; user 2026-12-18) / abutment bearing line
+                                # from back face of backwall (estimate)
+EXP_PIERS = (3, 7)              # expansion piers (deck joints): girders split with a 300 mm gap, two bearing rows
+G_HALF_GAP, EXP_ROW = 0.15, 0.65  # half girder gap / bearing row offset from the pier CL (user 2026-12-18)
 FOOT_T = 1.5
 
 COL = {"girder": [0.48, 0.24, 0.17, 1], "deck": [0.78, 0.77, 0.74, 1], "pier": [0.83, 0.82, 0.77, 1],
@@ -30,7 +33,8 @@ COL = {"girder": [0.48, 0.24, 0.17, 1], "deck": [0.78, 0.77, 0.74, 1], "pier": [
        "abut": [0.80, 0.79, 0.75, 1], "riprap": [0.60, 0.58, 0.54, 1],
        "asphalt": [0.22, 0.22, 0.23, 1], "rubber": [0.08, 0.08, 0.09, 1], "plate": [0.45, 0.30, 0.24, 1],
        "galv": [0.72, 0.73, 0.74, 1], "mortar": [0.86, 0.84, 0.78, 1], "yellow": [0.95, 0.72, 0.10, 1], "white": [0.96, 0.96, 0.94, 1],
-       "earth": [0.56, 0.48, 0.37, 1], "black": [0.08, 0.08, 0.08, 1], "post": [0.84, 0.73, 0.52, 1]}
+       "earth": [0.56, 0.48, 0.37, 1], "black": [0.08, 0.08, 0.08, 1], "post": [0.84, 0.73, 0.52, 1],
+       "bronze": [0.62, 0.50, 0.30, 1]}
 
 def crown(x):
     return float(np.polyval(PROFILE, x))
@@ -112,17 +116,21 @@ g_bot = lambda x: crown(x) - SLAB_T - G_D
 
 add("OLD_DeckSlab", sweep_rect(X0, X1, ZC - W_DECK/2, ZC + W_DECK/2, slab_bot, top), "deck", "DeckSlab", width_m=W_DECK)
 gs = []
+G_UNITS = list(zip([X0 + G_END] + [SPAN * i + G_HALF_GAP for i in EXP_PIERS],
+                   [SPAN * i - G_HALF_GAP for i in EXP_PIERS] + [X1 - G_END]))
 for gz in G_Z:
     zc = ZC + gz
-    gs.append(sweep_rect(X0 + G_END, X1 - G_END, zc - 0.30, zc + 0.30, lambda x: slab_bot(x) - 0.04, slab_bot))          # top flange
-    gs.append(sweep_rect(X0 + G_END, X1 - G_END, zc - 0.01, zc + 0.01, g_bot, slab_bot))                              # web
-    gs.append(sweep_rect(X0 + G_END, X1 - G_END, zc - 0.40, zc + 0.40, g_bot, lambda x: g_bot(x) + 0.06))             # bottom flange
-add("OLD_PlateGirders", trimesh.util.concatenate(gs), "girder", "SteelPlateGirder", count=len(G_Z), depth_m=G_D)
+    for gx0, gx1 in G_UNITS:
+        gs.append(sweep_rect(gx0, gx1, zc - 0.30, zc + 0.30, lambda x: slab_bot(x) - 0.04, slab_bot))          # top flange
+        gs.append(sweep_rect(gx0, gx1, zc - 0.01, zc + 0.01, g_bot, slab_bot))                              # web
+        gs.append(sweep_rect(gx0, gx1, zc - 0.40, zc + 0.40, g_bot, lambda x: g_bot(x) + 0.06))             # bottom flange
+add("OLD_PlateGirders", trimesh.util.concatenate(gs), "girder", "SteelPlateGirder", count=len(G_Z), depth_m=G_D,
+    units=[[round(a, 3), round(b, 3)] for a, b in G_UNITS], gap_at_joint_m=2 * G_HALF_GAP)
 # cross beams (I-section) between the two girders: upper cross beams every SPAN/10 supporting the deck,
 # full-depth support cross beams over piers and abutments (photo 9 shows cross members under the deck)
 cb_mid, cb_sup = [], []
 zl_, zr_ = ZC + G_Z[0] + 0.01, ZC + G_Z[1] - 0.01
-sup_x = [X0 + BRG_X] + [SPAN * i for i in range(1, NSPAN)] + [X1 - BRG_X]
+sup_x = [X0 + BRG_X] + [SPAN * i + d for i in range(1, NSPAN) for d in ((-EXP_ROW, EXP_ROW) if i in EXP_PIERS else (0.0,))] + [X1 - BRG_X]
 mid_x = [SPAN * i + SPAN / 10 * k for i in range(NSPAN) for k in range(1, 10)]
 for xb, at_sup in [(v, True) for v in sup_x] + [(v, False) for v in mid_x]:
     yt = slab_bot(xb) - 0.04
@@ -164,33 +172,43 @@ add("OLD_Railings", trimesh.util.concatenate(rails), "rail", "SteelRailing", hei
 
 BRG_H = 0.15 + 0.10 + 0.04 + 0.25 + 0.04                 # pedestal 2 tiers + base plate + rubber + sole plate
 
-def bearing_set(tag, x):
+def bearing_set(tag, xs, k=1.0):
     """Bearings after photo 5: stepped mortar pedestal, bolted steel base plate, laminated rubber block,
-    steel sole plate; L-shaped concrete side stopper with anchor bolts; bearing stiffeners on the web."""
-    gtop = g_bot(x) - BRG_H
+    steel sole plate; L-shaped concrete side stopper with anchor bolts; bearing stiffeners on the web.
+    xs = bearing rows; k scales the lengths along X (expansion piers: two shorter rows, 1.0 m pedestals)."""
     ped, steel, rub, sole, stop, nuts, stiff = [], [], [], [], [], [], []
-    for gz in G_Z:
+    for x, gz in [(x, gz) for x in xs for gz in G_Z]:
+        gtop = g_bot(x) - BRG_H
+        X_ = lambda h: (x - k * h, x + k * h)
         z = ZC + gz; y = gtop
-        ped += [box(x - 0.65, x + 0.65, y, y + 0.15, z - 0.65, z + 0.65), box(x - 0.57, x + 0.57, y + 0.15, y + 0.25, z - 0.57, z + 0.57)]
+        sz = -1 if gz > 0 else 1                           # side stopper on the inner side of each girder
+        # lower pedestal tier widened under the side stopper (site photo 2019-10: stopper sits on the base slab)
+        ped += [box(*X_(0.65), y, y + 0.15, *sorted((z - sz * 0.65, z + sz * 1.15))), box(*X_(0.57), y + 0.15, y + 0.25, z - 0.57, z + 0.57)]
         y += 0.25
-        steel.append(box(x - 0.52, x + 0.52, y, y + 0.04, z - 0.52, z + 0.52))
+        steel.append(box(*X_(0.52), y, y + 0.04, z - 0.52, z + 0.52))
         for dx in (-0.44, 0.0, 0.44):
             for dz in (-0.44, 0.44):
                 n_ = trimesh.creation.cylinder(radius=0.04, height=0.05, sections=6); n_.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2, [1, 0, 0]))
-                n_.apply_translation([x + dx, y + 0.065, z + dz]); nuts.append(n_)
-        rub.append(box(x - 0.45, x + 0.45, y + 0.04, y + 0.29, z - 0.40, z + 0.40))
-        sole.append(box(x - 0.50, x + 0.50, y + 0.29, y + 0.33, z - 0.48, z + 0.48))
-        sz = -1 if gz > 0 else 1                           # side stopper on the inner side of each girder
-        zs0, zs1 = sorted((z + sz * 0.62, z + sz * 1.10))
-        stop += [box(x - 0.55, x + 0.55, gtop + 0.25, gtop + 0.55, zs0, zs1),
-                 box(x - 0.55, x + 0.55, gtop + 0.55, gtop + 0.85, *sorted((z + sz * 0.86, z + sz * 1.10)))]
-        for dx in (-0.3, 0.0, 0.3):
-            n_ = trimesh.creation.cylinder(radius=0.06, height=0.08, sections=6); n_.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2, [1, 0, 0]))
-            n_.apply_translation([x + dx, gtop + 0.59, z + sz * 0.74]); nuts.append(n_)
+                n_.apply_translation([x + k * dx, y + 0.065, z + dz]); nuts.append(n_)
+        rub.append(box(*X_(0.45), y + 0.04, y + 0.29, z - 0.40, z + 0.40))
+        sole.append(box(*X_(0.50), y + 0.29, y + 0.33, z - 0.48, z + 0.48))
+        # L-shaped side stopper on the lower pedestal tier (photo 2019-10): upright next to the rubber up to the sole
+        # plate underside, low step outside with 2x2 anchor nuts; one large anchor nut on the base slab in front
+        base, sole_bot = gtop + 0.15, gtop + 0.54
+        stop += [box(*X_(0.45), base, sole_bot, *sorted((z + sz * 0.62, z + sz * 0.86))),
+                 box(*X_(0.45), base, base + 0.20, *sorted((z + sz * 0.86, z + sz * 1.15)))]
+        for dx in (-0.25, 0.25):
+            for dz in (0.94, 1.08):
+                n_ = trimesh.creation.cylinder(radius=0.05, height=0.07, sections=6); n_.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2, [1, 0, 0]))
+                n_.apply_translation([x + k * dx, base + 0.235, z + sz * dz]); nuts.append(n_)
+        n_ = trimesh.creation.cylinder(radius=0.075, height=0.10, sections=6); n_.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2, [1, 0, 0]))
+        n_.apply_translation([x - k * 0.55, base + 0.05, z + sz * 0.86]); nuts.append(n_)
+        n_ = trimesh.creation.cylinder(radius=0.04, height=0.06, sections=8); n_.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2, [1, 0, 0]))
+        n_.apply_translation([x - k * 0.55, base + 0.13, z + sz * 0.86]); nuts.append(n_)
         gb = g_bot(x); gt = slab_bot(x)
         for dx in (-0.25, 0.25):
             for sd in (-1, 1):
-                stiff.append(box(x + dx - 0.012, x + dx + 0.012, gb + 0.05, gt - 0.04, *sorted((z + sd * 0.01, z + sd * 0.24))))
+                stiff.append(box(x + k * dx - 0.012, x + k * dx + 0.012, gb + 0.05, gt - 0.04, *sorted((z + sd * 0.01, z + sd * 0.24))))
     add(f"OLD_{tag}_BearingPedestals", trimesh.util.concatenate(ped), "mortar", "BearingPedestal")
     add(f"OLD_{tag}_BearingBasePlates", trimesh.util.concatenate(steel), "galv", "BearingBasePlate")
     add(f"OLD_{tag}_LaminatedRubber", trimesh.util.concatenate(rub), "rubber", "LaminatedRubberBearing", count=len(G_Z), size_m="0.90x0.80x0.25")
@@ -198,12 +216,15 @@ def bearing_set(tag, x):
     add(f"OLD_{tag}_SideStoppers", trimesh.util.concatenate(stop), "mortar", "SideStopper")
     add(f"OLD_{tag}_AnchorNuts", trimesh.util.concatenate(nuts), "galv", "AnchorBolt")
     add(f"OLD_{tag}_BearingStiffeners", trimesh.util.concatenate(stiff), "girder", "BearingStiffener")
-    return gtop
+    return min(g_bot(x) for x in xs) - BRG_H
 
 # piers + footings (footing top at ground, partly exposed as in photos)
 for i in range(1, NSPAN):
     x = SPAN * i
-    gtop = bearing_set(f"P{i}", x)
+    if i in EXP_PIERS:   # two rows under the split girder ends, 1.0 m pedestals inside the 2.5 m pier top
+        gtop = bearing_set(f"P{i}", [x - EXP_ROW, x + EXP_ROW], k=0.5 / 0.65)
+    else:
+        gtop = bearing_set(f"P{i}", [x])
     gy = ground(x, ZC)
     foot_top = min(gy, gtop - 3.0)
     add(f"OLD_P{i}_Pier", box(x - PIER_T/2, x + PIER_T/2, foot_top, gtop, ZC - PIER_W/2, ZC + PIER_W/2), "pier", "WallPier",
@@ -223,50 +244,59 @@ def loft(sections):
         F += [[0, j + 1, j], [e, e + j, e + j + 1]]
     m = trimesh.Trimesh(V, np.array(F), process=True); m.fix_normals(); return m
 
-# Concept dimensions for the downstream side of the A1 approach.
-A1_APPROACH_TAPER = (12.0, 20.0)
+# Front fill (앞성토) in front of both old abutments, same rule at A1 and A2 (A2 added 2026-12-18 after A1):
+# upper slope 1:1 from the wing top down to a 2 m bench, lower slope 1:1 to the terrain, a quarter cone around each
+# wing tip blending into the approach embankment, mirrored to the upstream side and cut by the new bridge wingwalls.
+# The bench sits where the 1:1 cone around the wing tip is tangent to the breastwall face (wing top - 5.7 m).
+APPROACH_TAPER = (12.0, 20.0)
 APP_BERM_WIDTH, APP_SIDE_SLOPE = 5.85, 1.5
 A1_BENCH_Y = 31.317
-A1_BATTER = 1.0  # horizontal run per metre of vertical drop
-A1_BENCH_WIDTH = 2.0
+FILL_BATTER = 1.0  # horizontal run per metre of vertical drop
+FILL_BENCH_WIDTH = 2.0
+FILL_TIPS = {}     # tag -> (wing tip x, wing top y, wing outer z), filled in the abutment loop
+FILL_BENCH = {}    # tag -> bench elevation
+# front bench extension toward the river, measured from the breastwall face (A2: 17 m, user 2026-12-18 after the
+# 2019-10 site photo; first estimated 25 m). Width = bench outer lines of both sides, 1:1 to the terrain all round.
+FILL_EXT = {"A1": 0.0, "A2": 17.0}
 
-def a1_ground_toe(x, z, tread_y):
+def fill_ground_toe(x, z, tread_y):
     return min(ground(x, z) - 0.15, tread_y - 0.25)
 
-def a1_lower_toe(x, z, tread_y, outward_x, outward_z):
-    """Intersect the A1 batter ray with the model terrain."""
+def fill_lower_toe(x, z, tread_y, outward_x, outward_z):
+    """Intersect the batter ray with the model terrain."""
     lo, hi = 0.0, max(tread_y - float(H.min()) + 0.15, 0.25)
     for _ in range(36):
         drop = (lo + hi) / 2
-        run = A1_BATTER * drop
-        terrain = a1_ground_toe(x + outward_x * run, z + outward_z * run, tread_y)
+        run = FILL_BATTER * drop
+        terrain = fill_ground_toe(x + outward_x * run, z + outward_z * run, tread_y)
         if tread_y - drop > terrain:
             lo = drop
         else:
             hi = drop
-    run = A1_BATTER * hi
+    run = FILL_BATTER * hi
     return x + outward_x * run, tread_y - hi, z + outward_z * run
 
-def a1_revetment(xa, bench_y, half_width, wing_mesh):
-    """Offset the wall crest and the cone at the actual downstream wing tip."""
-    cx, apex_y, cz = wing_mesh.bounds[0, 0], *wing_mesh.bounds[1, 1:]
-    face, wing = xa + 2.2, cz
+def front_fill(tag, xa, s, bench_y, half_width, wing_mesh, ext=0.0):
+    """Front fill at one abutment; s = outward along X (A1 -1, A2 +1). Writes old_<tag>_mask.json for the ion build."""
+    cx = wing_mesh.bounds[0, 0] if s < 0 else wing_mesh.bounds[1, 0]     # outer wing tip
+    apex_y, cz = wing_mesh.bounds[1, 1:]
+    face, wing = xa - s * 2.2, cz
     road_y = top(xa)
-    road_z = cz + A1_BATTER * (apex_y - road_y)
-    ri = A1_BATTER * (apex_y - bench_y)
+    road_z = cz + FILL_BATTER * (apex_y - road_y)
+    ri = FILL_BATTER * (apex_y - bench_y)
     # In plan the breastwall and downstream return are tangent to one circle.
     # The wing tip, bench and face must agree at the model's millimetre precision.
-    assert np.isclose(cx + ri, face, atol=1e-6, rtol=0)
+    assert np.isclose(cx - s * ri, face, atol=1e-6, rtol=0)
     sections, footprint = [], []
 
     def section(u, height, v, dx, dz):
-        run = A1_BATTER * (height - bench_y)
+        run = FILL_BATTER * (height - bench_y)
         ix, iz = u + run*dx, v + run*dz
-        ox, oz = ix + A1_BENCH_WIDTH*dx, iz + A1_BENCH_WIDTH*dz
-        toe = a1_lower_toe(ox, oz, bench_y, dx, dz)
-        if u < cx and ground(u, oz) > bench_y + 0.15:
+        ox, oz = ix + FILL_BENCH_WIDTH*dx, iz + FILL_BENCH_WIDTH*dz
+        toe = fill_lower_toe(ox, oz, bench_y, dx, dz)
+        if s * (u - cx) > 0 and ground(u, oz) > bench_y + 0.15:
             # Once the bank covers the bench, cut the upper slope at the ground.
-            toe = a1_lower_toe(u, v, height, dx, dz)
+            toe = fill_lower_toe(u, v, height, dx, dz)
             inner = outer = toe
         else:
             inner, outer = (ix, bench_y, iz), (ox, bench_y, oz)
@@ -280,14 +310,14 @@ def a1_revetment(xa, bench_y, half_width, wing_mesh):
     # End the flat front at the wall. Only the backing and crest change
     # at the first cone section, leaving the bench and lower slope continuous.
     for z in np.linspace(ZC - half_width, wing, 26):
-        section(face, bench_y, z, 1, 0)
+        section(face, bench_y, z, -s, 0)
     tangent = len(sections) - 1
     for a in np.linspace(0, np.pi/2, 145):
-        section(cx, apex_y, cz, np.cos(a), np.sin(a))
+        section(cx, apex_y, cz, -s*np.cos(a), np.sin(a))
 
-    for x in np.linspace(cx, xa - A1_APPROACH_TAPER[1], 81)[1:]:
-        drop = (apex_y-road_y)*min(1, (cx-x)/2)
-        section(x, apex_y-drop, cz+A1_BATTER*drop, 0, 1)
+    for x in np.linspace(cx, xa + s*APPROACH_TAPER[1], 81)[1:]:
+        drop = (apex_y-road_y)*min(1, s*(x-cx)/2)
+        section(x, apex_y-drop, cz+FILL_BATTER*drop, 0, 1)
 
     # Reflect only the side and arc. The front strip is shared, with its
     # upstream end using the mirrored toe so that the seam is watertight.
@@ -295,23 +325,58 @@ def a1_revetment(xa, bench_y, half_width, wing_mesh):
     upstream[:, :, 2] = 2*ZC - upstream[:, :, 2]
     sections = list(upstream) + sections[1:]
 
+    # Front bench extension: a flat rectangle at bench level from the breastwall face out to xend = face - s*ext
+    # (width = bench outer lines of both sides), wrapped like the fill before extension: side (straight) - corner (quarter cone) - end (straight)
+    # - corner - side, all 1:1 down to the terrain. Unioned into the fill below so the bench simply continues.
+    esecs, efoot, ecore = [], [], None
+    if ext > 0:
+        # sides in line with the bench outer edge along the approach (no step in plan), from the wing tip to the river end
+        zr = cz + ri + FILL_BENCH_WIDTH
+        zl, xend = 2*ZC - zr, face - s*ext
+
+        def esection(u, v, dx, dz):
+            toe = fill_lower_toe(u, v, bench_y, dx, dz)
+            esecs.append([(u, v), toe])
+            efoot.append((round(toe[0] - 0.3*dx, 4), round(toe[2] - 0.3*dz, 4)))
+
+        for x in np.linspace(cx, xend, 31):                                # upstream side
+            esection(x, zl, 0, -1)
+        for a in np.linspace(0, np.pi/2, 37)[1:]:                          # corner: -Z -> river
+            esection(xend, zl, -s*np.sin(a), -np.cos(a))
+        for z in np.linspace(zl, zr, 12)[1:]:                              # river end
+            esection(xend, z, -s, 0)
+        for a in np.linspace(0, np.pi/2, 37)[1:]:                          # corner: river -> +Z
+            esection(xend, zr, -s*np.cos(a), np.sin(a))
+        for x in np.linspace(xend, cx, 31)[1:]:                            # downstream side
+            esection(x, zr, 0, 1)
+        # one common bottom so the corner sections share their inner edge exactly
+        lo = min(t[1] for _, t in esecs) - 1.0
+        esecs = [[(u, lo, v), (t[0], lo, t[2]), t, (u, bench_y, v)] for (u, v), t in esecs]
+        ecore = box(*sorted((xend, cx)), lo, bench_y, zl, zr)
+
     if ION_AZ is not None:
         # Limit the cutout to the old abutment and its apron.
-        half = [pt for pt in footprint if pt[0] >= xa-10 and pt[1] > ZC]
-        half.extend([[half[-1][0], road_z+0.1], [0., road_z+0.1], [face+0.1, wing]])
+        half = [pt for pt in footprint if s*(pt[0]-xa) <= 10 and pt[1] > ZC]
+        half.extend([[half[-1][0], road_z+0.1], [xa - s*0.5, road_z+0.1], [face - s*0.1, wing]])
         # Keep the higher upstream bank visible beyond the wing.
-        mask_up = [[face+0.1, 2*ZC-wing], [0., 2*ZC-road_z-0.1],
-                   [cx-0.5, 2*ZC-road_z-0.1]]
+        mask_up = [[face - s*0.1, 2*ZC-wing], [xa - s*0.5, 2*ZC-road_z-0.1],
+                   [cx + s*0.5, 2*ZC-road_z-0.1]]
         for x, z in reversed(half[:-3]):
-            if x < cx-0.5:
+            if s*(x-cx) > 0.5:
                 continue
             # Expose the front bench and taper the mask near the new bridge.
-            theta = np.arctan2(max(0, z-wing), x-cx)
+            theta = np.arctan2(max(0, z-wing), -s*(x-cx))
             pad = 1.45*np.cos(theta)**2
-            mask_up.append([round(x + pad*np.cos(theta), 4),
+            mask_up.append([round(x - s*pad*np.cos(theta), 4),
                             round(2*ZC-z - pad*np.sin(theta), 4)])
         ring = mask_up + half
-        with open(os.path.join(os.path.dirname(OUT), "old_a1_mask.json"), "w") as fp:
+        if ext > 0:
+            # widen the mask over the extended bench (inset 0.3 m from the toes)
+            from shapely.geometry import Polygon
+            merged = Polygon(ring).buffer(0).union(Polygon(efoot).buffer(0))
+            assert merged.geom_type == "Polygon"
+            ring = [[round(x, 4), round(z, 4)] for x, z in list(merged.exterior.coords)[:-1]]
+        with open(os.path.join(os.path.dirname(OUT), f"old_{tag.lower()}_mask.json"), "w") as fp:
             json.dump(ring, fp)
 
     mesh = loft(sections)
@@ -319,11 +384,20 @@ def a1_revetment(xa, bench_y, half_width, wing_mesh):
     mesh.remove_unreferenced_vertices()
     mesh.fix_normals()
     assert mesh.is_volume and mesh.body_count == 1
+    if esecs:
+        wrap = loft(esecs)
+        wrap.update_faces(wrap.nondegenerate_faces() & wrap.unique_faces())
+        wrap.remove_unreferenced_vertices()
+        wrap.fix_normals()
+        mesh = trimesh.boolean.union([mesh, wrap, ecore], engine="manifold")
+        assert mesh.is_volume and mesh.body_count == 1
     # Use the neighbouring bridge in the same local frame before ion rotation.
     # Only remove the actual shared volume, leaving both bridge structures intact.
     reference = trimesh.load(os.path.join(os.path.dirname(TERRAIN), "amburayan_bridge.glb"),
                              force="scene")
-    for name in ("A1_Wingwalls",):
+    # With a bench extension the fill reaches the new bridge abutment too: cut by all of its parts.
+    parts = ("Wingwalls",) + (("Footing", "Breastwall", "Backwall", "Piles") if ext > 0 else ())
+    for name in (f"{tag}_{p}" for p in parts):
         cutter = reference.geometry[name].copy()
         cutter.merge_vertices(merge_tex=True, merge_norm=True)
         mesh = mesh.difference(cutter, engine="manifold")
@@ -331,13 +405,13 @@ def a1_revetment(xa, bench_y, half_width, wing_mesh):
     return mesh
 
 # abutments: inverted-T seat type (estimated after the new bridge TC-11 and photos 3/4), bearings on the seat,
-# stepped boulder revetment in front of and beside the abutment (photos 3/4)
+# front fill (stone-faced 1:1 slopes with a 2 m bench) in front of and beside the abutment (photos 3/4)
 HW = W_DECK / 2 + 0.5                                     # half width of abutment (11 m total)
 for tag, xa, s in (("A1", X0, -1), ("A2", X1, 1)):       # xa = back face of backwall; s = outward (+X for A2)
     i_ = -s                                               # toward the bridge
     X = lambda a, b: tuple(sorted((xa + i_ * a, xa + i_ * b)))
     xb = xa + i_ * BRG_X
-    seat = bearing_set(tag, xb)
+    seat = bearing_set(tag, [xb])
     ytop = top(xa); gy = ground(xa + i_ * 1.0, ZC)
     foot_top = min(gy, seat - 3.5)
     add(f"OLD_{tag}_Footing", box(*X(-2.5, 4.5), foot_top - 1.5, foot_top, ZC - HW - 0.5, ZC + HW + 0.5), "footing", "Footing",
@@ -348,24 +422,14 @@ for tag, xa, s in (("A1", X0, -1), ("A2", X1, 1)):       # xa = back face of bac
     wing_top = round(ytop + 0.25, 3) if tag == "A1" else ytop + 0.25
     wings = [box(*X(-3.5, 0.0), foot_top, wing_top, ZC + sd * (HW - 0.2) - 0.2, ZC + sd * (HW - 0.2) + 0.2) for sd in (-1, 1)]
     add(f"OLD_{tag}_Wingwalls", trimesh.util.concatenate(wings), "abut", "Wingwall", tex=ctex)
-    if tag == "A2":
-        A2_SEAT, A2_FRONT, A2_STEPW = seat, xa + i_ * 2.2, HW + 2 * 2.0   # outer edge of the 2-step masonry below
-    # stepped boulder revetment: 2 steps (user request) rising from the river bed to just under the seat
-    nst = 2; y0 = foot_top - 0.5; hs = (seat - 0.6 - y0) / nst
-    steps = []
-    if tag == "A1":
-        a1_tip = wings[1].bounds[0, 0], *wings[1].bounds[1, 1:]
-        steps.append(a1_revetment(xa, A1_BENCH_Y, HW, wings[1]))
-    for k in range(0 if tag == "A1" else nst):
-        reach = (nst - k) * 3.5                           # front steps recede toward the breastwall
-        ya, yb = y0 + k * hs, y0 + (k + 1) * hs
-        half_step = HW + (nst - k) * 2.0
-        steps.append(box(*X(2.2, 2.2 + reach), ya, yb, ZC - half_step, ZC + half_step))
-        for sd in (-1, 1):                                # side steps along the wingwalls
-            z0_ = ZC + sd * HW
-            z1_ = ZC + sd * half_step
-            steps.append(box(*X(-3.5, 2.2), ya, yb, *sorted((z0_, z1_))))
-    add(f"OLD_{tag}_SlopeProtection", trimesh.util.concatenate(steps), "riprap", "RiprapRevetment", tex=STONE_TEX, steps=1 if tag == "A1" else nst, skin="stone.jpg 2m tile (procedural)", basis="photos 3/4 (stepped boulder masonry)")
+    # front fill (앞성토), same rule at both ends; A2 bench = wing top - 5.7 m (seat - 2.24 m, as at A1)
+    tip = wings[1].bounds[0, 0] if s < 0 else wings[1].bounds[1, 0]
+    FILL_TIPS[tag] = (tip, *wings[1].bounds[1, 1:])
+    bench = A1_BENCH_Y if tag == "A1" else wing_top - FILL_BATTER * (3.5 + 2.2)
+    FILL_BENCH[tag] = bench
+    add(f"OLD_{tag}_SlopeProtection", front_fill(tag, xa, s, bench, HW, wings[1], FILL_EXT[tag]), "riprap", "RiprapRevetment", tex=STONE_TEX,
+        steps=1, bench_el=round(bench, 3), bench_ext_m=FILL_EXT[tag], slope="1:1", bench_m=FILL_BENCH_WIDTH, skin="stone.jpg 2m tile (procedural)",
+        basis="photos 3/4 (A1 front fill); A2 by the same rule (user 2026-12-18)")
 
 # solar street lights: both edges, staggered (photos 2 & 10: poles on both railings, alternating),
 # 26.75 m along the bridge (53.5 m on each side); 9 m pole, 1.5 m arm toward roadway, panel + lamp
@@ -388,8 +452,9 @@ add("OLD_StreetLight_Lamps", trimesh.util.concatenate(lamps), "lamp", "Luminaire
 # approach roads (photo of the bridge end + assumptions): straight tangent extension of the bridge axis, 80 m each end.
 # 2 x 3.35 m lanes + 2 x 2.0 m shoulders (paved 10.7 m), road surface held level at the bridge-end crown,
 # earth embankment 1:1.5 down to the DEM. On the new-bridge side (Z-) the toe may not pass Z = 9.0 m (outside the new
-# bridge wingwalls); where the slope would, a retaining wall is assumed instead. Striped concrete end blocks at the railing
-# ends and W-beam guardrail (posts @ 2 m) for 30 m, as in the site photo. Alignment/heights are NOT surveyed.
+# bridge wingwalls); where the slope would, a retaining wall is assumed instead. Sidewalk + striped concrete block parapet
+# continued 3.5 m (wingwall length) past the joint, then W-beam guardrail (posts @ 2 m) for 30 m, and a name monument +
+# round sign on the downstream side, as in the site photo. Alignment/heights are NOT surveyed.
 APP_L, APP_STEP = 80.0, 4.0
 RW, SH = 3.35, 2.0                                         # lane, shoulder width
 PW = RW + SH                                              # half paved width 5.35
@@ -397,12 +462,24 @@ BW = APP_BERM_WIDTH                                             # half crest wid
 SLOPE, Z_LIMIT = APP_SIDE_SLOPE, 9.0
 GR_L, GR_Z = 30.0, PW + 0.25 - 0.74  # shift both sides toward the road centre
 CONE_L = {"A2": 8.0}                                       # end slope covered with grouted cobbles (A2 photo)
+EXT_L, EXT_T, EXT_H, EXT_BAND = 3.5, 0.3, 1.1, 0.25        # sidewalk + block parapet past the joint = wingwall length
+MON_GAP, MON_Z = 2.0, BW + 0.5                             # monument: 2 m past the block end, just outside the guardrail
+SIGN_GAP, SIGN_Z, SIGN_TOP = 1.0, BW + 1.6, 3.5            # sign: beside/behind the monument, board top 3.5 m above road
+
+def arrowhead(x, y0, zc, w, h, t):
+    """Pointed finial (pentagon w x h, thickness t along X) standing on y0, centred at (x, zc)."""
+    from shapely.geometry import Polygon
+    poly = Polygon([(-w / 2, 0), (w / 2, 0), (w / 2, 0.55 * h), (0, h), (-w / 2, 0.55 * h)])
+    m = trimesh.creation.extrude_polygon(poly, t)                # local (a, b, c): a -> -Z, b -> Y, c -> X
+    m.apply_translation([0, 0, -t / 2])
+    m.apply_transform(np.array([[0, 0, 1, x], [0, 1, 0, y0], [-1, 0, 0, zc], [0, 0, 0, 1]], dtype=float))
+    return m
 
 for tag, xa, s in (("A1", X0, -1), ("A2", X1, 1)):         # s = outward along X
     yr = top(xa)                                          # crown at the bridge end, held level
     xs = [xa + s * d for d in np.arange(0.0, APP_L + 0.01, APP_STEP)]
-    if tag == "A1":
-        xs = sorted(set(xs + [a1_tip[0], a1_tip[0]-2]), reverse=True)
+    tip_x, tip_y, tip_z = FILL_TIPS[tag]
+    xs = sorted(set(xs + [tip_x, tip_x + s*2]), reverse=s < 0)
     secs, walls = [], []
     for x in xs:
         sec = []
@@ -410,14 +487,13 @@ for tag, xa, s in (("A1", X0, -1), ("A2", X1, 1)):         # s = outward along X
             zc_ = ZC + sd * BW
             h = max(yr - ground(x, zc_), 0.3)
             zt = zc_ + sd * SLOPE * h
-            if tag == "A1" and (sd > 0 or xa-x < A1_APPROACH_TAPER[1]):
+            if sd > 0 or s*(x-xa) < APPROACH_TAPER[1]:
                 # Keep the earth core inside the stone face and blend back to natural fill.
-                tip_x, tip_y, tip_z = a1_tip
-                zc_ = tip_z + A1_BATTER * (tip_y-yr) * np.clip((tip_x-x)/2, 0, 1)
-                if x >= tip_x:  # bury the earth face inside the concrete wing
+                zc_ = tip_z + FILL_BATTER * (tip_y-yr) * np.clip(s*(x-tip_x)/2, 0, 1)
+                if s*(x-tip_x) <= 0:  # bury the earth face inside the concrete wing
                     zc_ -= 0.08
-                start, end = A1_APPROACH_TAPER
-                blend = np.clip((xa - x - start) / (end - start), 0, 1)
+                start, end = APPROACH_TAPER
+                blend = np.clip((s*(x-xa) - start) / (end - start), 0, 1)
                 if sd < 0:
                     zc_ = (2*ZC-zc_)*(1-blend) + (ZC-BW)*blend
                 zt = zc_ + (zt - zc_) * blend
@@ -451,20 +527,29 @@ for tag, xa, s in (("A1", X0, -1), ("A2", X1, 1)):         # s = outward along X
     wl = [sweep_rect(x0_, x1_, ZC + o - 0.075, ZC + o + 0.075, road, lambda x: road(x) + 0.01) for o in (-RW, RW)]
     add(f"OLD_{tag}_Approach_MarkingYellow", trimesh.util.concatenate(yl), "yellow", "LaneMarking", pattern="double solid yellow")
     add(f"OLD_{tag}_Approach_MarkingWhite", trimesh.util.concatenate(wl), "white", "LaneMarking", pattern="solid white edge")
-    # striped end blocks at the railing ends (black/white bands), 1.2 m long, 0.6 m wide, 1.1 m high
-    eb = {"white": [], "black": []}
+    # sidewalk continued past the expansion joint for the wingwall length, with a solid concrete block parapet
+    # (instead of the steel railing) painted in black/white bands over its full length (site photo + user, 2026-12-18).
+    # The block replaces the separate end block; the W-beam guardrail starts at its outer end.
+    walks, eb = [], {"white": [], "black": []}
+    nb = int(round(EXT_L / EXT_BAND))
     for sd in (-1, 1):
-        zb = ZC + sd * (W_DECK / 2 - 0.4)
-        for k in range(6):
-            a_, b_ = sorted((xa + s * 0.2 * k, xa + s * 0.2 * (k + 1)))
-            eb["white" if k % 2 == 0 else "black"].append(box(a_, b_, yr, yr + 1.1, zb - 0.3, zb + 0.3))
+        ze = ZC + sd * W_DECK / 2
+        zin = ze - sd * 1.2
+        walks.append(box(*sorted((xa, xa + s * EXT_L)), yr, yr + 0.25, *sorted((ze, zin))))
+        zb0, zb1 = sorted((ze, ze - sd * EXT_T))
+        for k in range(nb):
+            a_, b_ = sorted((xa + s * EXT_BAND * k, xa + s * EXT_BAND * (k + 1)))
+            eb["white" if k % 2 == 0 else "black"].append(box(a_, b_, yr + 0.25, yr + 0.25 + EXT_H, zb0, zb1))
+    add(f"OLD_{tag}_Sidewalk_Ext", trimesh.util.concatenate(walks), "curb", "Sidewalk", length_m=EXT_L,
+        basis="wingwall length past the expansion joint (photo + user)")
     for col, parts in eb.items():
-        add(f"OLD_{tag}_EndBlocks_{col.title()}", trimesh.util.concatenate(parts), col, "EndBlock", pattern="black/white bands (photo)")
-    # W-beam guardrail on posts @ 2 m, both sides, from the end block for GR_L
+        add(f"OLD_{tag}_BlockParapet_{col.title()}", trimesh.util.concatenate(parts), col, "ConcreteBlockParapet",
+            length_m=EXT_L, thickness_m=EXT_T, height_m=EXT_H, pattern="black/white bands, full length (photo + user)")
+    # W-beam guardrail on posts @ 2 m, both sides, from the end of the block parapet for GR_L
     posts, beams, fittings = [], [], []
     for sd in (-1, 1):
         zg = ZC + sd * GR_Z
-        end = xa + s * 1.2
+        end = xa + s * EXT_L
         g0, g1 = sorted((end, end + s*GR_L))
         beam_z = zg - sd*0.06
         beams.append(box(g0, g1, yr+0.43, yr+0.74, beam_z-0.04, beam_z+0.04))
@@ -485,32 +570,39 @@ for tag, xa, s in (("A1", X0, -1), ("A2", X1, 1)):         # s = outward along X
     add(f"OLD_{tag}_Guardrail_Fittings", trimesh.util.concatenate(fittings), "galv", "Guardrail", basis="schematic collar and spacers")
     add(f"OLD_{tag}_Guardrail_Posts", trimesh.util.concatenate(posts), "post", "GuardrailPost", spacing_m=2.0, first_offset_m=0.30, first_spacing_m=1.70)
     add(f"OLD_{tag}_Guardrail_WBeam", trimesh.util.concatenate(beams), "galv", "Guardrail", length_m=GR_L, height_m=0.74)
-
-# A2 (end, Sudipen side) bank revetment from the site photo: sloped grouted river-cobble wall (about 1:1) along the river
-# bank in front of the abutment, concrete coping on top, continuing the stepped boulder masonry at the bridge corner.
-# Downstream side only (Z+) up to ZC + 30 m; the upstream side is left to the new bridge (Z < ZC - step width).
-REV_SLOPE, REV_L, COP_W, COP_H = 1.0, 30.0, 0.6, 0.5
-yt = A2_SEAT - 0.6                                         # same top as the stepped masonry
-xt = A2_FRONT                                              # front face of the breastwall
-zs = np.arange(ZC + A2_STEPW, ZC + REV_L + 0.01, 2.0)
-rsecs = []
-for z in zs:
-    h = max(yt - ground(xt, z), 0.5)
-    xtoe = xt - REV_SLOPE * h
-    gy = min(ground(xtoe, z), yt) - 0.5
-    rsecs.append([(xt + COP_W, yt, z), (xt, yt, z), (xtoe, gy, z), (xt + COP_W, gy, z)])
-add("OLD_A2_BankRevetment", loft(rsecs), "riprap", "BankRevetment", tex=COBBLE_TEX, slope="1:1", length_m=round(zs[-1] - zs[0], 1),
-    top_el=round(yt, 2), basis="photo of the end abutment (grouted river-cobble bank wall); extent assumed")
-# earth bank top behind the coping (8 m, then 1:1.5 down to the DEM) so the wall does not stand free
-bsecs = []
-for z in zs:
-    xb = xt + COP_W + 8.0
-    h = max(yt - ground(xb, z), 0.3)
-    gy = min(ground(xt, z), yt) - 0.5
-    bsecs.append([(xt + COP_W, yt, z), (xb, yt, z), (xb + 1.5 * h, gy, z), (xt + COP_W, gy, z)])
-add("OLD_A2_BankFill", loft(bsecs), "earth", "Embankment", basis="assumed: bank top behind the revetment")
-add("OLD_A2_Coping", box(xt - 0.1, xt + COP_W, yt, yt + COP_H, zs[0], zs[-1]), "abut", "Coping", tex=CONC_TEX,
-    size_m=f"{COP_W}x{COP_H}", basis="photo of the end abutment")
+    # bridge-name monument and round-emblem sign outside the downstream (+Z) guardrail, both ends (site photo, user
+    # 2026-12-18; plain shapes, no lettering). Faces point outward along X, toward approaching traffic.
+    # visible ground: embankment side slope, or the DEM where it is higher (never above the road)
+    surf = lambda x, z: min(max(ground(x, z), yr - max(0.0, z - ZC - BW) / SLOPE), yr)
+    mx, mz = xa + s * (EXT_L + MON_GAP), ZC + MON_Z
+    base = min(surf(mx, mz - 0.4), surf(mx, mz + 0.4)) - 0.4
+    ped_top = yr + 1.0
+    face = mx + s * 0.6                                                 # outer face of the pedestal
+    mon = [box(mx - 0.6, mx + 0.6, base, ped_top, mz - 0.4, mz + 0.4)]
+    for dz, w, h in ((-0.33, 0.32, 1.05), (0.0, 0.42, 1.5), (0.33, 0.32, 1.05)):   # three arrowhead finials
+        mon.append(arrowhead(mx, ped_top, mz + dz, w, h, 0.16))
+    add(f"OLD_{tag}_Monument", trimesh.util.concatenate(mon), "abut", "Monument", size_m="1.2x0.8 pedestal, finials 1.5 m",
+        basis="site photo (shape and size estimated, no lettering)")
+    plq = trimesh.creation.cylinder(radius=0.3, height=0.04, sections=32)
+    plq.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+    plq.apply_translation([face + s * 0.02, yr + 0.55, mz])
+    add(f"OLD_{tag}_Monument_Plaque", plq, "bronze", "Monument", basis="site photo (round plaque, no lettering)")
+    sx, sz = xa + s * (EXT_L + SIGN_GAP), ZC + SIGN_Z
+    sign = []
+    for dz in (-0.75, 0.75):
+        pb = surf(sx, sz + dz) - 0.5
+        c = trimesh.creation.cylinder(radius=0.05, height=yr + SIGN_TOP - pb, sections=12)
+        c.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
+        c.apply_translation([sx, (yr + SIGN_TOP + pb) / 2, sz + dz])
+        sign.append(c)
+    add(f"OLD_{tag}_Sign_Posts", trimesh.util.concatenate(sign), "galv", "SignPost", height_m=SIGN_TOP)
+    bx = sx + s * 0.08                                                  # board in front of the posts
+    add(f"OLD_{tag}_Sign_Board", box(bx - 0.025, bx + 0.025, yr + SIGN_TOP - 1.2, yr + SIGN_TOP, sz - 0.9, sz + 0.9), "white",
+        "Sign", size_m="1.8x1.2", basis="site photo (round emblem sign, no lettering)")
+    emb = trimesh.creation.cylinder(radius=0.45, height=0.02, sections=40)
+    emb.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+    emb.apply_translation([bx + s * 0.035, yr + SIGN_TOP - 0.6, sz])
+    add(f"OLD_{tag}_Sign_Emblem", emb, "bronze", "Sign", basis="site photo (round emblem, no artwork)")
 
 joints.emit(add)
 scene.export(OUT)
